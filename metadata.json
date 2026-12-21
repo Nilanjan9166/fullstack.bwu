@@ -1,0 +1,6 @@
+{
+  "name": "Fit Buddy",
+  "description": "Structured partner training programs, interactive workout builder and rest timer, weekly studio schedule, and macro target calculator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

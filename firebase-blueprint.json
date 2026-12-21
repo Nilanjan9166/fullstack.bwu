@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "UserFitnessState": {
+      "title": "UserFitnessState",
+      "description": "Synced non-PII workout preferences, saved programs, and booked class IDs for a Fit Buddy member.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning member.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "savedProgramIds": {
+          "type": "array",
+          "description": "Bounded list of saved training program identifiers (max 20)."
+        },
+        "bookedSessionIds": {
+          "type": "array",
+          "description": "Bounded list of booked studio schedule session identifiers (max 30)."
+        },
+        "sessionTitle": {
+          "type": "string",
+          "description": "Current workout builder session title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest sync."
+        }
+      },
+      "required": ["ownerId", "savedProgramIds", "bookedSessionIds", "sessionTitle", "updatedAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Private member profile containing PII isolated under the private subcollection.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning member.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Member display name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Member verified email address.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["ownerId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "A single saved workout session entry logged by a member.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning member.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the completed workout session.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dateLabel": {
+          "type": "string",
+          "description": "Formatted local date label for display.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "exercisesCount": {
+          "type": "integer",
+          "description": "Number of exercises in the session (0 to 100)."
+        },
+        "completedSets": {
+          "type": "integer",
+          "description": "Total completed sets logged (0 to 500)."
+        },
+        "totalVolumeKg": {
+          "type": "integer",
+          "description": "Total volume lifted in kilograms (0 to 500000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the workout log was recorded."
+        }
+      },
+      "required": ["ownerId", "title", "dateLabel", "exercisesCount", "completedSets", "totalVolumeKg", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserFitnessState" },
+      "description": "Stores each member's saved programs, booked studio slots, and workout builder title."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Stores isolated PII (displayName, email) strictly accessible by the owning member."
+    },
+    "/users/{userId}/workoutLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "Stores individual workout session logs belonging to the member."
+    }
+  }
+}

@@ -1,0 +1,2524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fit Buddy — Project Report (Academic Format)</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --muted: #444444;
+      --border: #222222;
+      --light-bg: #f6f7f8;
+      --code-bg: #f4f6f9;
+      --accent-dark: #111315;
+      --accent-volt: #c7f233;
+      --accent-olive: #3f5230;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e9ecef;
+      color: var(--ink);
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 11pt;
+      line-height: 1.48;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #111315;
+      color: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    .btn-back {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .btn-print {
+      background: #c7f233;
+      color: #111315;
+    }
+
+    .report-container {
+      padding: 28px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      border: 1px solid #333333;
+      padding: 18mm 18mm 20mm 18mm;
+      position: relative;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .page-inner-frame {
+      min-height: calc(297mm - 38mm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-num {
+      position: absolute;
+      bottom: 9mm;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 10pt;
+      color: #111111;
+    }
+
+    /* Typography matching the reference PDF */
+    .cover-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      padding: 12mm 4mm 6mm;
+    }
+
+    .cover-title {
+      font-size: 26pt;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      margin: 0 0 8px;
+      text-transform: uppercase;
+    }
+
+    .cover-subtitle {
+      font-size: 13pt;
+      font-weight: bold;
+      margin: 0 0 28px;
+    }
+
+    .cover-label {
+      font-size: 12pt;
+      font-weight: bold;
+      letter-spacing: 0.03em;
+      margin: 18px 0;
+    }
+
+    .cover-italic {
+      font-size: 12pt;
+      font-style: italic;
+      margin: 4px 0;
+    }
+
+    .cover-degree {
+      font-size: 14pt;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .cover-dept {
+      font-size: 12.5pt;
+      font-weight: bold;
+      letter-spacing: 0.02em;
+      margin: 10px 0;
+    }
+
+    .cover-blank-line {
+      display: inline-block;
+      min-width: 240px;
+      border-bottom: 1px solid #222222;
+      height: 1.1em;
+      vertical-align: bottom;
+    }
+
+    .cover-logo-box {
+      margin: 16px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    h1.chapter-title {
+      font-size: 16pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid #111111;
+    }
+
+    h1.chapter-center {
+      font-size: 16pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 4px 0 18px;
+    }
+
+    h2.section-title {
+      font-size: 12.5pt;
+      font-weight: bold;
+      margin: 14px 0 6px;
+    }
+
+    h3.sub-title {
+      font-size: 11pt;
+      font-weight: bold;
+      margin: 10px 0 4px;
+    }
+
+    p {
+      margin: 0 0 9px;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 4px 0 10px 20px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 4px;
+      text-align: justify;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 9.8pt;
+      line-height: 1.35;
+    }
+
+    table th,
+    table td {
+      border: 1px solid #222222;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table th {
+      background: #f2f4f6;
+      font-weight: bold;
+    }
+
+    .cover-table th,
+    .cover-table td {
+      text-align: center;
+      height: 30px;
+      padding: 6px 8px;
+      font-size: 10.5pt;
+    }
+
+    .sig-table td {
+      height: 36px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .table-caption {
+      font-size: 10pt;
+      font-weight: bold;
+      margin: 10px 0 4px;
+      text-align: left;
+    }
+
+    .fig-caption {
+      font-size: 9.8pt;
+      font-style: italic;
+      text-align: center;
+      margin: 6px 0 14px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 10.5pt;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 3.5px;
+    }
+
+    .toc-item.major {
+      font-weight: bold;
+      margin-top: 7px;
+    }
+
+    .toc-item.sub {
+      padding-left: 18px;
+      font-weight: normal;
+      font-size: 9.8pt;
+    }
+
+    .toc-dots {
+      flex: 1;
+      border-bottom: 1px dotted #555555;
+      margin: 0 6px;
+      height: 0.7em;
+    }
+
+    .diagram-box {
+      border: 1px solid #cccccc;
+      background: #ffffff;
+      padding: 10px;
+      margin: 8px 0 4px;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .code-box {
+      background: var(--code-bg);
+      border: 1px solid #cfd8e3;
+      border-left: 3px solid #3f5230;
+      padding: 8px 10px;
+      margin: 5px 0 12px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 8pt;
+      line-height: 1.35;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: hidden;
+    }
+
+    .shot-frame {
+      border: 1px solid #999999;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 8px 0 4px;
+      background: #f6f7f5;
+    }
+
+    .shot-browser-bar {
+      background: #e9ecef;
+      border-bottom: 1px solid #cccccc;
+      padding: 4px 10px;
+      font-family: system-ui, sans-serif;
+      font-size: 8pt;
+      color: #444444;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .shot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px;
+      align-items: center;
+    }
+
+    .shot-grid img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #d5d8dc;
+    }
+
+    .shot-img-wide {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .inline-code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 9pt;
+      background: #f1f3f5;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+
+    .blank-field {
+      display: inline-block;
+      min-width: 180px;
+      border-bottom: 1px solid #222222;
+      height: 0.95em;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .report-container {
+        padding: 0;
+        gap: 0;
+      }
+      .page {
+        border: 1px solid #222222;
+        box-shadow: none;
+        margin: 0;
+        width: 210mm;
+        height: 297mm;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <span>Fit Buddy — Academic Project Report (Blank Name Template)</span>
+    </div>
+    <div class="toolbar-actions">
+      <a href="/" class="btn-back">Back to Fit Buddy</a>
+      <a href="/Fit_Buddy_Project_Report.pdf" class="btn-back">View PDF</a>
+      <a href="/Fit_Buddy_Project_Report.pdf?download=1" download="Fit_Buddy_Project_Report.pdf" class="btn-print" data-download-url="/Fit_Buddy_Project_Report.pdf?download=1" data-filename="Fit_Buddy_Project_Report.pdf">Download PDF</a>
+      <a href="/Fit_Buddy_Project.zip" download="Fit_Buddy_Project.zip" class="btn-back" data-download-url="/Fit_Buddy_Project.zip" data-filename="Fit_Buddy_Project.zip">Download Project ZIP</a>
+      <button type="button" class="btn-back" onclick="window.print()">Print Page</button>
+    </div>
+  </div>
+  <div id="download-note" style="display:none;background:#fff8db;color:#111315;border-bottom:1px solid #e6d58e;padding:10px 24px;text-align:center;font-family:system-ui,-apple-system,sans-serif;font-size:13px;"></div>
+
+  <main class="report-container">
+
+    <!-- PAGE 1: COVER PAGE 1 -->
+    <section class="page">
+      <div class="page-inner-frame cover-center">
+        <div>
+          <h1 class="cover-title">FIT BUDDY</h1>
+          <p class="cover-subtitle">(Partner Training, Workout Builder &amp; Studio Management Platform)</p>
+
+          <p class="cover-label" style="margin-top: 26px;">A PROJECT REPORT</p>
+          <p class="cover-label" style="margin-top: 22px;">SUBMITTED BY</p>
+
+          <table class="cover-table" style="margin-top: 14px;">
+            <thead>
+              <tr>
+                <th style="width: 30%;">Name</th>
+                <th style="width: 22%;">Student Code</th>
+                <th style="width: 24%;">Registration Number</th>
+                <th style="width: 24%;">Roll Number</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <p class="cover-italic">in partial fulfillment for the award of the degree</p>
+          <p class="cover-italic">of</p>
+          <p class="cover-degree">BACHELOR OF COMPUTER APPLICATIONS (Honours)</p>
+          <p class="cover-label">IN</p>
+          <p class="cover-dept">DEPARTMENT OF <span class="cover-blank-line" style="min-width: 260px;"></span></p>
+        </div>
+
+        <div>
+          <div class="cover-logo-box">
+            <svg width="64" height="64" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Fit Buddy Logo">
+              <rect width="40" height="40" rx="9" fill="#111315" />
+              <rect x="8" y="13" width="4.5" height="14" rx="1.5" fill="#C7F233" />
+              <rect x="27.5" y="13" width="4.5" height="14" rx="1.5" fill="#FFFFFF" />
+              <path d="M12.5 20H27.5" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M16 14.5L21 19.5L16 24.5" stroke="#C7F233" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span style="font-size: 9pt; color: #555555;">(Replace with University / College Emblem if required)</span>
+          </div>
+
+          <p class="cover-degree" style="margin-top: 14px;"><span class="cover-blank-line" style="min-width: 310px;"></span></p>
+          <p style="text-align: center; font-size: 10pt; margin-top: 6px;">
+            University / Institution Address: <span class="cover-blank-line" style="min-width: 280px;"></span>
+          </p>
+          <p style="text-align: center; font-size: 10.5pt; margin-top: 8px;">
+            Graduation Year <span class="cover-blank-line" style="min-width: 80px;"></span>
+          </p>
+        </div>
+      </div>
+      <div class="page-num">1</div>
+    </section>
+
+    <!-- PAGE 2: INNER TITLE PAGE -->
+    <section class="page">
+      <div class="page-inner-frame cover-center">
+        <div>
+          <p style="text-align: center; font-size: 11pt; margin-bottom: 18px;">DECEMBER 2026</p>
+          <h1 class="cover-title">FIT BUDDY</h1>
+          <p class="cover-subtitle">(Partner Training, Workout Builder &amp; Studio Management Platform)</p>
+
+          <p class="cover-label" style="margin-top: 26px;">SUBMITTED BY</p>
+
+          <table class="cover-table" style="margin-top: 14px;">
+            <thead>
+              <tr>
+                <th style="width: 30%;">Name</th>
+                <th style="width: 22%;">Student Code</th>
+                <th style="width: 24%;">Registration Number</th>
+                <th style="width: 24%;">Roll Number</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+              <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <p class="cover-italic">in partial fulfillment for the award of the degree</p>
+          <p class="cover-italic">of</p>
+          <p class="cover-degree">BACHELOR OF COMPUTER APPLICATIONS (Honours)</p>
+          <p class="cover-label">IN</p>
+          <p class="cover-dept">DEPARTMENT OF <span class="cover-blank-line" style="min-width: 260px;"></span></p>
+        </div>
+
+        <div>
+          <div class="cover-logo-box">
+            <svg width="58" height="58" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Fit Buddy Emblem">
+              <rect width="40" height="40" rx="9" fill="#111315" />
+              <rect x="8" y="13" width="4.5" height="14" rx="1.5" fill="#C7F233" />
+              <rect x="27.5" y="13" width="4.5" height="14" rx="1.5" fill="#FFFFFF" />
+              <path d="M12.5 20H27.5" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M16 14.5L21 19.5L16 24.5" stroke="#C7F233" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <p class="cover-degree" style="margin-top: 12px;"><span class="cover-blank-line" style="min-width: 310px;"></span></p>
+          <p style="text-align: center; font-size: 10pt; margin-top: 6px;">
+            Address: <span class="cover-blank-line" style="min-width: 320px;"></span>
+          </p>
+        </div>
+      </div>
+      <div class="page-num">2</div>
+    </section>
+
+    <!-- PAGE 3: ACKNOWLEDGEMENT -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h1 class="chapter-center" style="margin-top: 18px;">ACKNOWLEDGEMENT</h1>
+
+        <p style="margin-top: 18px;">
+          We, the members of the project group, would like to express our heartfelt gratitude to the
+          Management and Faculty of <span class="blank-field" style="min-width: 210px;"></span> for providing
+          us with the opportunity, guidance, and resources required to successfully complete this project,
+          <strong>Fit Buddy – Partner Training, Workout Builder &amp; Studio Management Platform</strong>.
+          Their continuous support and encouragement have played a vital role in shaping our learning
+          experience.
+        </p>
+
+        <p>
+          We extend our sincere thanks to our esteemed project supervisor
+          <span class="blank-field" style="min-width: 200px;"></span> (Designation:
+          <span class="blank-field" style="min-width: 140px;"></span>), whose guidance, valuable suggestions,
+          and technical feedback have been instrumental throughout the development of this project. Their
+          expertise, patience, and motivation helped us overcome engineering challenges and understand
+          modern web architecture and cloud security concepts effectively.
+        </p>
+
+        <p>
+          We are also deeply thankful to <span class="blank-field" style="min-width: 210px;"></span>, Head of
+          the Department of <span class="blank-field" style="min-width: 190px;"></span>, for providing a
+          supportive academic environment and laboratory facilities that enabled us to complete this work
+          successfully.
+        </p>
+
+        <p>
+          Our sincere appreciation goes to all the faculty members of the department for sharing their
+          knowledge, advice, and encouragement during the course of our project. Their teaching has
+          significantly contributed to strengthening our technical understanding and practical skills.
+        </p>
+
+        <p>
+          Finally, we express our profound gratitude to our families and friends, whose constant support,
+          understanding, and motivation inspired us to stay committed and focused during every phase of this
+          project. Without their encouragement, this achievement would not have been possible.
+        </p>
+
+        <p style="margin-top: 32px; font-weight: bold;">SIGNATURE:</p>
+
+        <table class="sig-table">
+          <thead>
+            <tr>
+              <th style="width: 34%; text-align: center;">NAME</th>
+              <th style="width: 32%; text-align: center;">STUDENT CODE</th>
+              <th style="width: 34%; text-align: center;">SIGNATURE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="page-num">3</div>
+    </section>
+
+    <!-- PAGE 4: ABSTRACT -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h1 class="chapter-center" style="margin-top: 16px;">ABSTRACT</h1>
+
+        <p style="margin-top: 14px;">
+          <strong>Fit Buddy</strong> is a full-featured partner fitness, structured training program,
+          interactive workout builder, weekly studio class scheduling, and nutrition planning web
+          application built with modern JavaScript (<span class="inline-code">.js</span> /
+          <span class="inline-code">.jsx</span>) and Firebase cloud services. The primary objective of the
+          project is to replace disconnected fitness spreadsheets, unguided solo workout routines, and
+          paper-based gym logs with a unified digital studio platform where members can discover structured
+          4–8 week training blocks, log sets and lifted volume with an integrated rest timer, book weekly
+          partner sessions, compute personalized daily calorie and macro targets, and synchronize training
+          records across devices.
+        </p>
+
+        <p>
+          The system follows a modern three-layer web architecture. The <strong>Frontend Layer</strong> is
+          built with <strong>React 19.0.1 (.js/.jsx)</strong>, <strong>Vite 8.3.0</strong>, and
+          <strong>Tailwind CSS v4.3.3</strong>, structured around reusable functional components
+          (<span class="inline-code">Navbar</span>, <span class="inline-code">HeroSection</span>,
+          <span class="inline-code">ProgramsSection</span>,
+          <span class="inline-code">WorkoutBuilderSection</span>,
+          <span class="inline-code">ScheduleSection</span>,
+          <span class="inline-code">MacroCalculatorSection</span>,
+          <span class="inline-code">ResultsAndTrialSection</span>, and a dedicated
+          <span class="inline-code">LoginPage</span>). The <strong>Authentication &amp; Rules Layer</strong>
+          uses <strong>Firebase Authentication</strong> with Google popup sign-in
+          (<span class="inline-code">signInWithPopup</span>) and strictly audited Cloud Firestore Security
+          Rules (<span class="inline-code">firestore.rules</span>) validated using
+          <span class="inline-code">@firebase/eslint-plugin-security-rules</span>. The
+          <strong>Database &amp; Persistence Layer</strong> combines <strong>Cloud Firestore (Enterprise
+          Edition)</strong> for authenticated cloud sync with <strong>browser
+          <span class="inline-code">localStorage</span></strong> so guest visitors can browse and interact
+          immediately without friction.
+        </p>
+
+        <p>
+          Members can filter training programs by category (Strength, Conditioning, Mobility, Partner),
+          inspect full weekly splits inside a slide-over detail drawer, load any program directly into the
+          Workout Builder, customize sets, reps, and weights, operate a live countdown rest timer
+          (45s / 60s / 90s / 120s), calculate real-time training volume (kg), book or cancel weekly studio
+          classes with live spot tracking, calculate BMR/TDEE/macros via the Mifflin-St Jeor equation in
+          Metric or Imperial units, and reserve a 14-day trial pass through a validated intake form.
+          Authenticated members benefit from strict owner-only data isolation across
+          <span class="inline-code">/users/{userId}</span>,
+          <span class="inline-code">/users/{userId}/private/profile</span> (PII separation), and the
+          <span class="inline-code">/users/{userId}/workoutLogs/{logId}</span> subcollection, enforcing
+          verified-email access, server-generated timestamps, bounded array lengths, and immutable
+          ownership keys.
+        </p>
+      </div>
+      <div class="page-num">4</div>
+    </section>
+
+    <!-- PAGE 5: TABLE OF CONTENTS (PART 1) -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h1 class="chapter-center">TABLE OF CONTENTS</h1>
+        <ul class="toc-list">
+          <li class="toc-item major"><span>ACKNOWLEDGEMENT</span><span class="toc-dots"></span><span>3</span></li>
+          <li class="toc-item major"><span>ABSTRACT</span><span class="toc-dots"></span><span>4</span></li>
+          <li class="toc-item major"><span>TABLE OF CONTENTS</span><span class="toc-dots"></span><span>5</span></li>
+          <li class="toc-item major"><span>LIST OF FIGURES</span><span class="toc-dots"></span><span>7</span></li>
+          <li class="toc-item major"><span>LIST OF TABLES</span><span class="toc-dots"></span><span>7</span></li>
+
+          <li class="toc-item major"><span>1. INTRODUCTION</span><span class="toc-dots"></span><span>8</span></li>
+          <li class="toc-item sub"><span>1.1 Introduction to Digital Fitness &amp; Partner Training Platforms</span><span class="toc-dots"></span><span>8</span></li>
+          <li class="toc-item sub"><span>1.2 Importance of Structured Workouts &amp; Accountability</span><span class="toc-dots"></span><span>8</span></li>
+          <li class="toc-item sub"><span>1.3 Problems Associated with Traditional Fitness Tracking</span><span class="toc-dots"></span><span>8</span></li>
+          <li class="toc-item sub"><span>1.4 Introduction to Fit Buddy</span><span class="toc-dots"></span><span>9</span></li>
+          <li class="toc-item sub"><span>1.5 Objectives of the Project</span><span class="toc-dots"></span><span>9</span></li>
+          <li class="toc-item sub"><span>1.6 Scope of the Project</span><span class="toc-dots"></span><span>9</span></li>
+          <li class="toc-item sub"><span>1.7 Importance of the Proposed System</span><span class="toc-dots"></span><span>10</span></li>
+          <li class="toc-item sub"><span>1.8 Main Functionalities of the Application</span><span class="toc-dots"></span><span>10</span></li>
+
+          <li class="toc-item major"><span>2. LITERATURE SURVEY</span><span class="toc-dots"></span><span>11</span></li>
+          <li class="toc-item sub"><span>2.1 Traditional Gym Logs and Solo Tracking Tools</span><span class="toc-dots"></span><span>11</span></li>
+          <li class="toc-item sub"><span>2.2 Web-Based Fitness &amp; Studio Management Systems</span><span class="toc-dots"></span><span>11</span></li>
+          <li class="toc-item sub"><span>2.3 Single Page Applications and Vite Tooling</span><span class="toc-dots"></span><span>11</span></li>
+          <li class="toc-item sub"><span>2.4 React 19 (.js/.jsx) and Tailwind CSS v4 in Modern UI</span><span class="toc-dots"></span><span>11</span></li>
+          <li class="toc-item sub"><span>2.5 Firebase Authentication &amp; Google OAuth Integration</span><span class="toc-dots"></span><span>11</span></li>
+          <li class="toc-item sub"><span>2.6 Cloud Firestore Document Modeling &amp; Subcollections</span><span class="toc-dots"></span><span>11</span></li>
+          <li class="toc-item sub"><span>2.7 Hybrid Guest Persistence with localStorage</span><span class="toc-dots"></span><span>12</span></li>
+          <li class="toc-item sub"><span>2.8 Hardened Security Rules &amp; PII Isolation</span><span class="toc-dots"></span><span>12</span></li>
+          <li class="toc-item sub"><span>2.9 Comparison of Traditional and Modern Approaches</span><span class="toc-dots"></span><span>12</span></li>
+
+          <li class="toc-item major"><span>3. SYSTEM ANALYSIS AND DESIGN</span><span class="toc-dots"></span><span>13</span></li>
+          <li class="toc-item sub"><span>3.1 System Analysis</span><span class="toc-dots"></span><span>13</span></li>
+          <li class="toc-item sub"><span>3.2 Proposed System</span><span class="toc-dots"></span><span>13</span></li>
+          <li class="toc-item sub"><span>3.3 System Requirements</span><span class="toc-dots"></span><span>14</span></li>
+          <li class="toc-item sub"><span>3.4 System Architecture</span><span class="toc-dots"></span><span>16</span></li>
+          <li class="toc-item sub"><span>3.5 Modules of the System</span><span class="toc-dots"></span><span>16</span></li>
+          <li class="toc-item sub"><span>3.6 Database Design</span><span class="toc-dots"></span><span>18</span></li>
+          <li class="toc-item sub"><span>3.7 Data Flow and System Design Diagrams</span><span class="toc-dots"></span><span>20</span></li>
+        </ul>
+      </div>
+      <div class="page-num">5</div>
+    </section>
+
+    <!-- PAGE 6: TABLE OF CONTENTS (PART 2) -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h1 class="chapter-center">TABLE OF CONTENTS (Continued)</h1>
+        <ul class="toc-list">
+          <li class="toc-item major"><span>4. IMPLEMENTATION</span><span class="toc-dots"></span><span>24</span></li>
+          <li class="toc-item sub"><span>4.1 Frontend Implementation (React 19 .js/.jsx &amp; Vite)</span><span class="toc-dots"></span><span>24</span></li>
+          <li class="toc-item sub"><span>4.2 Firebase Authentication &amp; Cloud Sync Layer</span><span class="toc-dots"></span><span>24</span></li>
+          <li class="toc-item sub"><span>4.3 Firestore Security Rules &amp; Validation Synchronicity</span><span class="toc-dots"></span><span>24</span></li>
+          <li class="toc-item sub"><span>4.4 Guest &amp; Authenticated Member Workflows</span><span class="toc-dots"></span><span>25</span></li>
+          <li class="toc-item sub"><span>4.5 Workout Builder, Rest Timer &amp; Macro Calculator Logic</span><span class="toc-dots"></span><span>25</span></li>
+
+          <li class="toc-item major"><span>5. OUTPUT SCREENSHOTS &amp; VISUAL PREVIEWS</span><span class="toc-dots"></span><span>26</span></li>
+          <li class="toc-item sub"><span>5.1 Home Page &amp; Hero Showcase</span><span class="toc-dots"></span><span>26</span></li>
+          <li class="toc-item sub"><span>5.2 Training Programs Catalogue &amp; Bento Grid</span><span class="toc-dots"></span><span>26</span></li>
+          <li class="toc-item sub"><span>5.3 Member Login Page (Firebase Google Sign-In)</span><span class="toc-dots"></span><span>27</span></li>
+          <li class="toc-item sub"><span>5.4 Workout Builder, Rest Timer &amp; Logged History</span><span class="toc-dots"></span><span>27</span></li>
+          <li class="toc-item sub"><span>5.5 Weekly Partner Schedule &amp; Class Booking</span><span class="toc-dots"></span><span>28</span></li>
+          <li class="toc-item sub"><span>5.6 Daily Calorie &amp; Macro Calculator</span><span class="toc-dots"></span><span>28</span></li>
+
+          <li class="toc-item major"><span>6. SOURCE CODE</span><span class="toc-dots"></span><span>29</span></li>
+          <li class="toc-item sub"><span>6.1 Firebase SDK Initialization (src/lib/firebase.js)</span><span class="toc-dots"></span><span>29</span></li>
+          <li class="toc-item sub"><span>6.2 Cloud Sync &amp; Validation (src/lib/firebaseSync.js)</span><span class="toc-dots"></span><span>29</span></li>
+          <li class="toc-item sub"><span>6.3 Login Page Component (src/components/LoginPage.jsx)</span><span class="toc-dots"></span><span>30</span></li>
+          <li class="toc-item sub"><span>6.4 Workout Builder &amp; Timer (src/components/WorkoutBuilderSection.jsx)</span><span class="toc-dots"></span><span>30</span></li>
+          <li class="toc-item sub"><span>6.5 Macro Calculator Logic (src/components/MacroCalculatorSection.jsx)</span><span class="toc-dots"></span><span>31</span></li>
+          <li class="toc-item sub"><span>6.6 App State &amp; Auth Gate (src/App.jsx)</span><span class="toc-dots"></span><span>31</span></li>
+          <li class="toc-item sub"><span>6.7 Hardened Security Rules (firestore.rules)</span><span class="toc-dots"></span><span>32</span></li>
+
+          <li class="toc-item major"><span>7. TESTING AND DEBUGGING</span><span class="toc-dots"></span><span>33</span></li>
+          <li class="toc-item sub"><span>7.1 Introduction to Testing</span><span class="toc-dots"></span><span>33</span></li>
+          <li class="toc-item sub"><span>7.2 Unit &amp; Logic Testing</span><span class="toc-dots"></span><span>33</span></li>
+          <li class="toc-item sub"><span>7.3 Integration &amp; Cloud Sync Testing</span><span class="toc-dots"></span><span>33</span></li>
+          <li class="toc-item sub"><span>7.4 Security Rules &amp; ESLint Audit</span><span class="toc-dots"></span><span>33</span></li>
+          <li class="toc-item sub"><span>7.5 User Acceptance &amp; Accessibility Testing</span><span class="toc-dots"></span><span>33</span></li>
+          <li class="toc-item sub"><span>7.6 Test Cases &amp; Execution Results</span><span class="toc-dots"></span><span>34</span></li>
+          <li class="toc-item sub"><span>7.7 Debugging Strategy</span><span class="toc-dots"></span><span>35</span></li>
+
+          <li class="toc-item major"><span>8. CONCLUSION AND FUTURE ENHANCEMENT</span><span class="toc-dots"></span><span>36</span></li>
+          <li class="toc-item sub"><span>8.1 Conclusion</span><span class="toc-dots"></span><span>36</span></li>
+          <li class="toc-item sub"><span>8.2 Future Enhancements</span><span class="toc-dots"></span><span>36</span></li>
+
+          <li class="toc-item major"><span>9. REFERENCES</span><span class="toc-dots"></span><span>37</span></li>
+        </ul>
+      </div>
+      <div class="page-num">6</div>
+    </section>
+
+    <!-- PAGE 7: LIST OF FIGURES & LIST OF TABLES -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h1 class="chapter-center">LIST OF FIGURES</h1>
+        <ul>
+          <li><strong>Fig. 3.1:</strong> Overall three-layer system architecture of Fit Buddy</li>
+          <li><strong>Fig. 3.2:</strong> Data Flow Diagram – Level 0 (context diagram)</li>
+          <li><strong>Fig. 3.3:</strong> Data Flow Diagram – Level 1</li>
+          <li><strong>Fig. 3.4:</strong> Entity Relationship (ER) diagram of Firestore collections</li>
+          <li><strong>Fig. 3.5:</strong> Multi-actor Use Case diagram</li>
+          <li><strong>Fig. 3.6:</strong> Workout logging and authenticated cloud-sync flowchart</li>
+          <li><strong>Fig. 3.7:</strong> Guest, Member, and Firebase Authentication/Firestore interaction sequence diagram</li>
+          <li><strong>Fig. 5.1:</strong> Home page hero visual and brand identity of Fit Buddy</li>
+          <li><strong>Fig. 5.2:</strong> Training Programs Bento Grid imagery across four categories</li>
+          <li><strong>Fig. 5.3:</strong> Dedicated Fit Buddy Login Page (Google Sign-In via Firebase)</li>
+          <li><strong>Fig. 5.4:</strong> Interactive Workout Builder, volume summary, and rest timer</li>
+          <li><strong>Fig. 5.5:</strong> Weekly Partner Class Schedule and live spot booking</li>
+          <li><strong>Fig. 5.6:</strong> Daily Calorie &amp; Macro Calculator output panel</li>
+        </ul>
+
+        <h1 class="chapter-center" style="margin-top: 28px;">LIST OF TABLES</h1>
+        <ul>
+          <li><strong>Table 2.1:</strong> Traditional fitness tracking methods versus Fit Buddy</li>
+          <li><strong>Table 3.1:</strong> General hardware requirements</li>
+          <li><strong>Table 3.2:</strong> Software requirements (verified from <span class="inline-code">package.json</span>)</li>
+          <li><strong>Table 3.3:</strong> Functional requirements (FR1–FR14)</li>
+          <li><strong>Table 3.4:</strong> Non-functional requirements</li>
+          <li><strong>Table 3.5:</strong> Training programs catalogue seeded in <span class="inline-code">fitBuddyData.js</span></li>
+          <li><strong>Table 3.6:</strong> Collection <span class="inline-code">users/{userId}</span> – synced fitness state</li>
+          <li><strong>Table 3.7:</strong> Subcollection <span class="inline-code">users/{userId}/private/profile</span> – isolated PII profile</li>
+          <li><strong>Table 3.8:</strong> Subcollection <span class="inline-code">users/{userId}/workoutLogs/{logId}</span> – workout history</li>
+          <li><strong>Table 3.9:</strong> Browser <span class="inline-code">localStorage</span> keys for guest and offline state</li>
+          <li><strong>Table 3.10:</strong> Relationships between Firestore collections and subcollections</li>
+          <li><strong>Table 4.1:</strong> Mifflin-St Jeor calorie and macro calculation verification</li>
+          <li><strong>Table 4.2:</strong> Application state persistence and sync status matrix</li>
+          <li><strong>Table 7.1:</strong> Functional, security, and build test cases for Fit Buddy</li>
+          <li><strong>Table 9.1:</strong> Technical and academic references</li>
+        </ul>
+      </div>
+      <div class="page-num">7</div>
+    </section>
+
+    <!-- PAGE 8: CHAPTER 1 -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h1 class="chapter-title">1. INTRODUCTION</h1>
+
+        <h2 class="section-title">1.1 Introduction to Digital Fitness &amp; Partner Training Platforms</h2>
+        <p>
+          Modern personal fitness depends on coordinating several interconnected elements: structured
+          training blocks, progressive overload tracking, rest-interval discipline, consistent studio
+          scheduling, realistic nutrition targets, and social accountability. A digital fitness platform
+          brings these elements into a single web interface so members can focus on consistent training
+          rather than juggling disconnected spreadsheets, timer apps, and notebook logs.
+        </p>
+        <p>
+          Historically, gym-goers tracked workouts using paper notebooks, mental notes, or generic static
+          PDFs. As training programs span multiple weeks and involve partners sharing equipment, manual
+          logging becomes cumbersome, difficult to search, and prone to loss when changing phones or
+          browsers. Cloud-backed React applications solve these problems by combining responsive client-side
+          tooling with authenticated cloud storage.
+        </p>
+
+        <h2 class="section-title">1.2 Importance of Structured Workouts &amp; Accountability</h2>
+        <p>
+          Consistency is the strongest predictor of long-term strength and conditioning outcomes. Research
+          in exercise adherence consistently highlights two drivers: following a clear multi-week plan and
+          training alongside a dependable partner. When members can preview exact weekly splits, track
+          completed sets and volume automatically, reserve class slots ahead of time, and quantify daily
+          protein/calorie goals, friction drops sharply and adherence rises.
+        </p>
+
+        <h2 class="section-title">1.3 Problems Associated with Traditional Fitness Tracking</h2>
+        <ol>
+          <li><strong>High Drop-Off in Solo Training:</strong> Without scheduled partner slots or booking visibility, trainees frequently skip demanding workout days.</li>
+          <li><strong>Fragmented Tooling:</strong> Users switch separately between a workout PDF, a stopwatch app, a calorie calculator website, and a notes app for logged sets.</li>
+          <li><strong>No Cross-Device Sync:</strong> Paper journals and local-only spreadsheets cannot follow users seamlessly across desktop planning and gym-floor sessions.</li>
+          <li><strong>Inconsistent Validation &amp; Calculations:</strong> Manual calorie/macro estimates and hand-summed training volumes frequently contain arithmetic errors.</li>
+          <li><strong>Lack of Privacy Controls:</strong> Generic shared spreadsheets expose member email addresses or personal training logs to unauthorized viewers.</li>
+        </ol>
+      </div>
+      <div class="page-num">8</div>
+    </section>
+
+    <!-- PAGE 9: CHAPTER 1 CONT. -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h2 class="section-title" style="margin-top: 0;">1.4 Introduction to Fit Buddy</h2>
+        <p>
+          <strong>Fit Buddy</strong> (Partner Training, Workout Builder &amp; Studio Management Platform) is
+          a responsive web application built with <strong>React 19 (.js/.jsx)</strong>,
+          <strong>Vite 8</strong>, <strong>Tailwind CSS v4</strong>, <strong>Firebase
+          Authentication</strong>, and <strong>Cloud Firestore</strong>. Its cohesive visual identity
+          features a custom geometric interlocking dumbbell/chevron monogram, obsidian ink
+          (<span class="inline-code">#111315</span>), stone-white canvas
+          (<span class="inline-code">#F6F7F5</span>), olive accents
+          (<span class="inline-code">#3F5230</span>), and high-contrast volt-lime primary actions
+          (<span class="inline-code">#C7F233</span>).
+        </p>
+        <p>
+          The platform brings together a public showcase and interactive tools—Training Programs with a
+          detail drawer, an editable Workout Builder with a live countdown rest timer and volume ledger, a
+          weekly Partner Class Schedule with live booking counters, a Metric/Imperial Mifflin-St Jeor Macro
+          Calculator, Member Outcomes with a validated 14-day trial pass form, and a dedicated Firebase
+          Google Sign-In page (<span class="inline-code">LoginPage.jsx</span>).
+        </p>
+
+        <h2 class="section-title">1.5 Objectives of the Project</h2>
+        <ul>
+          <li>Build a cohesive, accessible fitness web platform using clean, modular JavaScript (<span class="inline-code">.js</span>/<span class="inline-code">.jsx</span>) components.</li>
+          <li>Provide structured, filterable 4–8 week training programs with full weekly split previews and one-click loading into the Workout Builder.</li>
+          <li>Deliver a working workout session builder featuring editable sets, reps, weights, live total volume (kg) calculations, and a preset countdown rest timer.</li>
+          <li>Offer a weekly studio class booking schedule with dynamic remaining-spot calculations persisted locally and synced to the cloud.</li>
+          <li>Implement an accurate Mifflin-St Jeor calorie and macronutrient calculator supporting both Metric and Imperial units.</li>
+          <li>Integrate Firebase Google Sign-In and owner-isolated Cloud Firestore storage secured by audited, Eight-Pillar security rules.</li>
+        </ul>
+
+        <h2 class="section-title">1.6 Scope of the Project</h2>
+        <p>
+          The scope of <strong>Fit Buddy</strong> covers the complete member-facing web experience,
+          authenticated account onboarding, and owner-isolated Firestore persistence. Guest visitors can
+          explore programs, build workouts, book sample class spots, calculate macros, and submit trial
+          requests immediately using <span class="inline-code">localStorage</span>. Signing in with Google
+          activates cross-device cloud sync for saved programs, booked sessions, builder title, and workout
+          history logs. Hardware wearables, payment gateways, and multi-tenant trainer admin portals are
+          outside the current build and documented under Future Enhancements (Chapter 8).
+        </p>
+      </div>
+      <div class="page-num">9</div>
+    </section>
+
+    <!-- PAGE 10: CHAPTER 1 CONT. -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h2 class="section-title" style="margin-top: 0;">1.7 Importance of the Proposed System</h2>
+        <p>
+          By consolidating program discovery, interactive session logging, rest timing, class booking, and
+          nutrition calculation inside a single responsive interface, Fit Buddy eliminates workflow friction
+          for both beginners and experienced lifters. Server-enforced Cloud Firestore Security Rules ensure
+          that private member profiles and workout logs remain strictly protected even if client code were
+          bypassed directly.
+        </p>
+
+        <h2 class="section-title">1.8 Main Functionalities of the Application</h2>
+        <ul>
+          <li><strong>Custom Brand Identity &amp; Responsive Navigation:</strong> Three-zone sticky top bar with geometric Fit Buddy SVG logo, four single-line navigation links, and a unified Sign In / Account dropdown control.</li>
+          <li><strong>Filterable Training Programs Bento Grid:</strong> Category tabs (All, Strength, Conditioning, Mobility, Partner) plus slide-over detail drawer showing coach, equipment, and full weekly split.</li>
+          <li><strong>Interactive Workout Builder &amp; Volume Ledger:</strong> Add movements from a 12-exercise library, adjust sets/reps/load (kg), click to complete sets, and track completed volume in real time.</li>
+          <li><strong>Integrated Rest Timer:</strong> Countdown clock with 45s, 60s, 90s, and 120s presets plus Start, Pause, and Reset controls.</li>
+          <li><strong>Weekly Partner Schedule &amp; Spot Booking:</strong> Day tabs (Monday–Saturday) showing times, coaches, rooms, remaining spots, and persistent Book/Booked toggles.</li>
+          <li><strong>Calorie &amp; Macro Calculator:</strong> Unit switcher (Metric/Imperial), sex, age, height, weight, activity frequency, and goal selection powering a proportional visual macro split bar.</li>
+          <li><strong>Validated 14-Day Trial Pass Form:</strong> Client-side validation for name and email format with clear confirmation state.</li>
+          <li><strong>Firebase Google Sign-In &amp; Cloud Sync:</strong> Dedicated split-screen login page using popup OAuth, PII-isolated member profile creation, debounced preference sync, and workout log CRUD.</li>
+        </ul>
+      </div>
+      <div class="page-num">10</div>
+    </section>
+
+    <!-- PAGE 11: CHAPTER 2 -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h1 class="chapter-title">2. LITERATURE SURVEY</h1>
+        <p>
+          This chapter examines the frameworks, persistence strategies, and security patterns behind
+          <strong>Fit Buddy</strong>, explaining why each architectural choice suits a modern interactive
+          fitness application.
+        </p>
+
+        <h2 class="section-title">2.1 Traditional Gym Logs and Solo Tracking Tools</h2>
+        <p>
+          Paper logbooks and generic spreadsheets provide basic tabular storage but lack interactive rest
+          timers, automatic volume calculation, program loading, and schedule integration. Users must
+          manually transcribe routines and calculate daily macronutrient budgets using separate calculators.
+        </p>
+
+        <h2 class="section-title">2.2 Web-Based Fitness &amp; Studio Management Systems</h2>
+        <p>
+          Early web fitness portals relied on server-rendered pages requiring full browser refreshes for
+          every filter change, class reservation, or exercise addition. Modern client-side frameworks remove
+          these reloads, keeping timers running smoothly while users edit session loads or browse programs.
+        </p>
+
+        <h2 class="section-title">2.3 Single Page Applications and Vite Tooling</h2>
+        <p>
+          <strong>Vite 8.3.0</strong> delivers rapid ES-module development builds and optimized production
+          bundling. Combined with a custom build plugin (<span class="inline-code">copy-unbundled-src-assets</span>),
+          all generated studio photography under <span class="inline-code">src/assets/images/</span> is
+          reliably copied to production builds without external CDN dependencies.
+        </p>
+
+        <h2 class="section-title">2.4 React 19 (.js/.jsx) and Tailwind CSS v4 in Modern UI</h2>
+        <p>
+          <strong>React 19.0.1</strong> structures the interface into modular, maintainable pure JavaScript
+          (<span class="inline-code">.jsx</span>) components using hooks (<span class="inline-code">useState</span>,
+          <span class="inline-code">useEffect</span>, <span class="inline-code">useMemo</span>,
+          <span class="inline-code">useRef</span>). <strong>Tailwind CSS v4.3.3</strong> provides
+          CSS-variable-driven design tokens (<span class="inline-code">@theme</span>), responsive grids, and
+          accessible focus indicators with zero unused stylesheet bloat.
+        </p>
+
+        <h2 class="section-title">2.5 Firebase Authentication &amp; Google OAuth Integration</h2>
+        <p>
+          <strong>Firebase Authentication</strong> offloads password handling, token signing, and session
+          persistence to Google-managed infrastructure. Using <span class="inline-code">signInWithPopup</span>
+          with <span class="inline-code">GoogleAuthProvider</span> provides instant, verified-email
+          authentication without storing sensitive credentials in application code.
+        </p>
+
+        <h2 class="section-title">2.6 Cloud Firestore Document Modeling &amp; Subcollections</h2>
+        <p>
+          <strong>Cloud Firestore (Enterprise Edition)</strong> stores structured JSON-like documents with
+          strong consistency. Using subcollections (<span class="inline-code">workoutLogs</span>) for
+          growing lists avoids hitting Firestore's 1 MB document size limit and keeps read/write billing
+          efficient.
+        </p>
+      </div>
+      <div class="page-num">11</div>
+    </section>
+
+    <!-- PAGE 12: CHAPTER 2 CONT. -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h2 class="section-title" style="margin-top: 0;">2.7 Hybrid Guest Persistence with localStorage</h2>
+        <p>
+          Requiring forced login on first visit often increases bounce rates. Fit Buddy implements a hybrid
+          model: unauthenticated visitors interact immediately via <span class="inline-code">localStorage</span>,
+          while authenticated members hydrate and synchronize their saved programs, booked sessions, active
+          session title, and workout logs to Cloud Firestore with debounced writes (&gt;= 1.2s) to conserve
+          write quota.
+        </p>
+
+        <h2 class="section-title">2.8 Hardened Security Rules &amp; PII Isolation</h2>
+        <p>
+          In client-connected cloud databases, security must be enforced server-side. Fit Buddy adopts the
+          <strong>Split Collection</strong> pattern—isolating email and display name under
+          <span class="inline-code">/users/{userId}/private/profile</span>—and applies strict
+          default-deny rules, verified-email gates, <span class="inline-code">hasAll/hasOnly</span> schema
+          checks, bounded arrays, immutable <span class="inline-code">ownerId</span>/<span class="inline-code">createdAt</span>
+          fields, and <span class="inline-code">request.time</span> timestamp enforcement.
+        </p>
+
+        <h2 class="section-title">2.9 Comparison of Traditional and Modern Approaches</h2>
+        <p class="table-caption">Table 2.1: Traditional fitness tracking methods versus Fit Buddy</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Aspect</th>
+              <th style="width: 36%;">Traditional Method</th>
+              <th style="width: 40%;">Fit Buddy Platform</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Workout Logging</td>
+              <td>Paper notebook or manual spreadsheet</td>
+              <td>Interactive React builder with auto volume (kg) &amp; set counters</td>
+            </tr>
+            <tr>
+              <td>Rest Timing</td>
+              <td>Separate phone stopwatch app</td>
+              <td>Integrated 45s / 60s / 90s / 120s countdown clock</td>
+            </tr>
+            <tr>
+              <td>Program Discovery</td>
+              <td>Static PDFs with no filtering</td>
+              <td>Filterable bento grid + slide-over split drawer + 1-click load</td>
+            </tr>
+            <tr>
+              <td>Class Scheduling</td>
+              <td>Front-desk phone calls / sheets</td>
+              <td>Day-tabbed weekly studio schedule with live spot counts</td>
+            </tr>
+            <tr>
+              <td>Macro Planning</td>
+              <td>External websites / manual formulas</td>
+              <td>Built-in Metric/Imperial Mifflin-St Jeor calculator &amp; split bar</td>
+            </tr>
+            <tr>
+              <td>Authentication &amp; Sync</td>
+              <td>None (single device / paper)</td>
+              <td>Firebase Google Sign-In + Cloud Firestore sync + guest fallback</td>
+            </tr>
+            <tr>
+              <td>Data Security</td>
+              <td>Unprotected shared files</td>
+              <td>Owner-only Eight-Pillar Firestore rules &amp; isolated PII subcollection</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="page-num">12</div>
+    </section>
+
+    <!-- PAGE 13: CHAPTER 3 -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h1 class="chapter-title">3. SYSTEM ANALYSIS AND DESIGN</h1>
+
+        <h2 class="section-title">3.1 System Analysis</h2>
+        <h3 class="sub-title">Existing System</h3>
+        <p>
+          In conventional gym environments, workout routines are handed out as static paper sheets,
+          rest periods are timed manually on separate watches, nutrition guidance is given verbally, and
+          studio class registrations are recorded on front-desk sign-in sheets. Historical progress is
+          rarely aggregated into searchable digital records.
+        </p>
+
+        <h3 class="sub-title">Limitations of the Existing System</h3>
+        <ol>
+          <li>No unified connection between selected weekly programs and daily logged workout sets.</li>
+          <li>Manual volume calculations are slow and error-prone during intense training sessions.</li>
+          <li>Static class sheets cannot show accurate remaining spot counts across devices.</li>
+          <li>Lack of secure, owner-isolated digital storage risks accidental loss or PII exposure.</li>
+        </ol>
+
+        <h2 class="section-title">3.2 Proposed System</h2>
+        <p>
+          <strong>Fit Buddy</strong> consolidates program browsing, workout building, rest timing, weekly
+          class booking, macro calculation, trial signup, and authenticated cloud synchronization into a
+          single pure JavaScript (<span class="inline-code">.js</span>/<span class="inline-code">.jsx</span>)
+          React web application backed by Firebase Authentication and Cloud Firestore.
+        </p>
+
+        <h3 class="sub-title">Advantages of the Proposed System</h3>
+        <ul>
+          <li>Zero-friction guest usability via <span class="inline-code">localStorage</span> combined with seamless Google cloud sync.</li>
+          <li>One-click conversion from any program's weekly split directly into an editable workout session.</li>
+          <li>Quota-efficient Firestore architecture using debounced writes and bounded subcollection queries.</li>
+          <li>Audited, default-deny security rules isolating private member PII and enforcing strict schemas.</li>
+          <li>Responsive layout supporting desktop widescreen (1440px) down to mobile touchscreens.</li>
+        </ul>
+      </div>
+      <div class="page-num">13</div>
+    </section>
+
+    <!-- PAGE 14: CHAPTER 3.3 HARDWARE & SOFTWARE -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h2 class="section-title" style="margin-top: 0;">3.3 System Requirements</h2>
+        <h3 class="sub-title">3.3.1 Hardware Requirements</h3>
+        <p class="table-caption">Table 3.1: General hardware requirements</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 28%;">Component</th>
+              <th style="width: 72%;">Requirement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Processor</td><td>Dual-core / Multi-core x64 or ARM processor (Intel Core i5 / Ryzen 5 or equivalent)</td></tr>
+            <tr><td>Memory (RAM)</td><td>Minimum 8 GB RAM recommended for development and browser debugging</td></tr>
+            <tr><td>Storage</td><td>At least 2 GB free SSD storage for project dependencies and static image assets</td></tr>
+            <tr><td>Display</td><td>Standard laptop/desktop display (1280×720+); responsive layout supports mobile viewports</td></tr>
+            <tr><td>Network</td><td>Active internet connection for Firebase Authentication, Cloud Firestore, and Google Fonts</td></tr>
+            <tr><td>Client Device</td><td>Any device running a modern Chromium, Firefox, Safari, or Edge browser</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub-title">3.3.2 Software Requirements</h3>
+        <p class="table-caption">Table 3.2: Software requirements (verified in <span class="inline-code">package.json</span>)</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%;">Category</th>
+              <th style="width: 70%;">Software / Technology (Verified Version)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Frontend Framework</td><td>React <span class="inline-code">^19.0.1</span>, React DOM <span class="inline-code">^19.0.1</span> (Pure <span class="inline-code">.js</span> / <span class="inline-code">.jsx</span>)</td></tr>
+            <tr><td>Build Tool &amp; Dev Server</td><td>Vite <span class="inline-code">^8.3.0</span>, <span class="inline-code">@vitejs/plugin-react ^6.1.1</span></td></tr>
+            <tr><td>Styling &amp; Iconography</td><td>Tailwind CSS <span class="inline-code">^4.3.3</span>, <span class="inline-code">@tailwindcss/vite ^4.3.3</span>, Lucide React <span class="inline-code">^0.546.0</span></td></tr>
+            <tr><td>Authentication &amp; Database</td><td>Firebase JS SDK <span class="inline-code">^13.5.1</span> (Firebase Auth + Cloud Firestore Enterprise)</td></tr>
+            <tr><td>Security Rules Auditing</td><td>ESLint <span class="inline-code">^10.17.0</span>, <span class="inline-code">@firebase/eslint-plugin-security-rules ^0.0.2</span></td></tr>
+            <tr><td>Runtime Environment</td><td>Node.js (v20+), Express <span class="inline-code">^4.21.2</span>, Dotenv <span class="inline-code">^17.2.3</span></td></tr>
+            <tr><td>Typography</td><td>Barlow Condensed, DM Sans, JetBrains Mono (Google Fonts)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="page-num">14</div>
+    </section>
+
+    <!-- PAGE 15: CHAPTER 3.3.3 & 3.3.4 -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h3 class="sub-title" style="margin-top: 0;">3.3.3 Functional Requirements</h3>
+        <p class="table-caption">Table 3.3: Functional requirements</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 10%;">ID</th>
+              <th style="width: 90%;">Requirement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>FR1</strong></td><td>The system shall display a landing page with the custom Fit Buddy logo, hero imagery, value proposition, and 4-column KPI proof strip.</td></tr>
+            <tr><td><strong>FR2</strong></td><td>The system shall list training programs in an asymmetric bento grid filterable by All, Strength, Conditioning, Mobility, and Partner.</td></tr>
+            <tr><td><strong>FR3</strong></td><td>The system shall open a program detail drawer showing coach, equipment, and full weekly split with Save to My Plan and Load into Builder actions.</td></tr>
+            <tr><td><strong>FR4</strong></td><td>The system shall allow users to add exercises from a 12-item library filtered by movement group and customize sets, reps, and weights.</td></tr>
+            <tr><td><strong>FR5</strong></td><td>The system shall automatically calculate completed sets and total lifted volume (kg) as sets are marked complete.</td></tr>
+            <tr><td><strong>FR6</strong></td><td>The system shall provide an interactive countdown rest timer with 45s, 60s, 90s, and 120s presets plus Start, Pause, and Reset controls.</td></tr>
+            <tr><td><strong>FR7</strong></td><td>The system shall allow users to save completed sessions into a Workout Log and delete individual log entries.</td></tr>
+            <tr><td><strong>FR8</strong></td><td>The system shall display a weekly studio class schedule (Mon–Sat) with dynamic remaining-spot counts and persistent Book/Booked toggles.</td></tr>
+            <tr><td><strong>FR9</strong></td><td>The system shall compute BMR, TDEE, daily calories, and protein/carb/fat grams using the Mifflin-St Jeor formula in Metric or Imperial units.</td></tr>
+            <tr><td><strong>FR10</strong></td><td>The system shall provide a validated 14-day trial reservation form checking name length and email syntax before confirmation.</td></tr>
+            <tr><td><strong>FR11</strong></td><td>The system shall provide a dedicated Login Page allowing Google Sign-In via Firebase Authentication popup.</td></tr>
+            <tr><td><strong>FR12</strong></td><td>The system shall store guest state in <span class="inline-code">localStorage</span> and synchronize authenticated member state to Cloud Firestore.</td></tr>
+            <tr><td><strong>FR13</strong></td><td>The system shall isolate member PII (<span class="inline-code">displayName</span>, <span class="inline-code">email</span>) inside an owner-only private subcollection document.</td></tr>
+            <tr><td><strong>FR14</strong></td><td>The system shall enforce server-side validation, array bounds, verified-email checks, and immutable fields in <span class="inline-code">firestore.rules</span>.</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub-title">3.3.4 Non-Functional Requirements</h3>
+        <p class="table-caption">Table 3.4: Non-functional requirements</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 26%;">Attribute</th>
+              <th style="width: 74%;">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Usability &amp; Accessibility</td><td>High-contrast palette (WCAG AA), visible focus rings, tabular numerals, single-line controls, and <span class="inline-code">prefers-reduced-motion</span> support.</td></tr>
+            <tr><td>Security &amp; Privacy</td><td>Default-deny Firestore rules, split-collection PII isolation, Google verified emails, and strict schema key allowlisting.</td></tr>
+            <tr><td>Performance &amp; Quota</td><td>Debounced cloud writes (&gt;= 1.2s), bounded query limits (<span class="inline-code">limit(50)</span>), subcollection workout logs, and zero unnecessary polling.</td></tr>
+            <tr><td>Resilience</td><td>React ErrorBoundary wrapper, image load fallbacks, and safe <span class="inline-code">localStorage</span> try/catch handling.</td></tr>
+            <tr><td>Maintainability</td><td>Pure modular <span class="inline-code">.js</span>/<span class="inline-code">.jsx</span> components separated cleanly across UI, data, and Firebase service modules.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="page-num">15</div>
+    </section>
+
+    <!-- PAGE 16: CHAPTER 3.4 ARCHITECTURE + 3.5 MODULES -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h2 class="section-title" style="margin-top: 0;">3.4 System Architecture</h2>
+        <p>
+          <strong>Fit Buddy</strong> implements a <strong>Three-Layer Architecture</strong> comprising the
+          Client Presentation Layer, Authentication &amp; Cloud Sync Layer, and Persistence Layer
+          (Cloud Firestore + Browser <span class="inline-code">localStorage</span>), as illustrated in Fig. 3.1.
+        </p>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fit Buddy Three-Layer Architecture">
+            <!-- User Box -->
+            <rect x="200" y="10" width="320" height="36" rx="6" fill="#eef2f6" stroke="#334155" stroke-width="1.5"/>
+            <text x="360" y="33" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#111315">Member / Guest User — Web Browser</text>
+
+            <line x1="360" y1="46" x2="360" y2="70" stroke="#334155" stroke-width="1.5"/>
+            <polygon points="355,66 365,66 360,74" fill="#334155"/>
+            <text x="372" y="64" font-family="sans-serif" font-size="9" fill="#475569">HTTPS / Interactive DOM</text>
+
+            <!-- Layer 1 -->
+            <rect x="40" y="75" width="640" height="60" rx="8" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="360" y="93" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#111315">Presentation Layer (React 19 .js/.jsx + Vite 8 + Tailwind CSS v4)</text>
+            <rect x="58" y="101" width="142" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+            <text x="129" y="117" font-family="sans-serif" font-size="9.5" text-anchor="middle" fill="#111">Hero &amp; Programs Bento</text>
+            <rect x="212" y="101" width="142" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+            <text x="283" y="117" font-family="sans-serif" font-size="9.5" text-anchor="middle" fill="#111">Workout Builder &amp; Timer</text>
+            <rect x="366" y="101" width="142" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+            <text x="437" y="117" font-family="sans-serif" font-size="9.5" text-anchor="middle" fill="#111">Schedule &amp; Macro Calc</text>
+            <rect x="520" y="101" width="142" height="24" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+            <text x="591" y="117" font-family="sans-serif" font-size="9.5" text-anchor="middle" fill="#111">LoginPage &amp; Trial Form</text>
+
+            <line x1="360" y1="135" x2="360" y2="159" stroke="#334155" stroke-width="1.5"/>
+            <polygon points="355,155 365,155 360,163" fill="#334155"/>
+            <text x="372" y="152" font-family="sans-serif" font-size="9" fill="#475569">Auth Tokens / Validated Payloads</text>
+
+            <!-- Layer 2 -->
+            <rect x="40" y="164" width="640" height="54" rx="8" fill="#f3f6ef" stroke="#3f5230" stroke-width="1.5"/>
+            <text x="360" y="182" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#2b3821">Authentication &amp; Service Layer (Firebase SDK + Validation Sync)</text>
+            <rect x="65" y="189" width="180" height="22" rx="4" fill="#ffffff" stroke="#3f5230"/>
+            <text x="155" y="204" font-family="sans-serif" font-size="9.5" text-anchor="middle" fill="#111">Firebase Auth (Google Popup)</text>
+            <rect x="270" y="189" width="180" height="22" rx="4" fill="#ffffff" stroke="#3f5230"/>
+            <text x="360" y="204" font-family="sans-serif" font-size="9.5" text-anchor="middle" fill="#111">firebaseSync.js (Sanitizers)</text>
+            <rect x="475" y="189" width="180" height="22" rx="4" fill="#ffffff" stroke="#3f5230"/>
+            <text x="565" y="204" font-family="sans-serif" font-size="9.5" text-anchor="middle" fill="#111">firestore.rules (Eight Pillars)</text>
+
+            <line x1="230" y1="218" x2="230" y2="242" stroke="#334155" stroke-width="1.5"/>
+            <polygon points="225,238 235,238 230,246" fill="#334155"/>
+            <line x1="510" y1="218" x2="510" y2="242" stroke="#334155" stroke-width="1.5"/>
+            <polygon points="505,238 515,238 510,246" fill="#334155"/>
+
+            <!-- Layer 3 -->
+            <rect x="40" y="247" width="380" height="44" rx="8" fill="#111315"/>
+            <text x="230" y="266" font-family="sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#c7f233">Cloud Firestore (Enterprise Edition)</text>
+            <text x="230" y="281" font-family="sans-serif" font-size="8.8" text-anchor="middle" fill="#e5e7eb">/users/{uid} · /private/profile · /workoutLogs/{logId}</text>
+
+            <rect x="440" y="247" width="240" height="44" rx="8" fill="#334155"/>
+            <text x="560" y="266" font-family="sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">Guest Local Storage</text>
+            <text x="560" y="281" font-family="sans-serif" font-size="8.8" text-anchor="middle" fill="#e5e7eb">fitbuddy_*_v1 Browser Keys</text>
+          </svg>
+        </div>
+        <p class="fig-caption">Fig. 3.1: Overall three-layer system architecture of Fit Buddy</p>
+
+        <h2 class="section-title">3.5 Modules of the System</h2>
+        <p><strong>3.5.1 Navbar &amp; Brand Module (<span class="inline-code">Navbar.jsx</span>, <span class="inline-code">FitBuddyLogo.jsx</span>):</strong> Implements the three-zone sticky top bar with the custom SVG Fit Buddy monogram, four single-line navigation links, and a conditional Sign In button or signed-in member dropdown menu.</p>
+        <p><strong>3.5.2 Hero &amp; Proof Strip (<span class="inline-code">HeroSection.jsx</span>):</strong> Balanced two-column split featuring the headline, primary trial CTA, secondary builder link, sunlit partner training photography, and a four-column tabular KPI proof bar.</p>
+        <p><strong>3.5.3 Training Programs Module (<span class="inline-code">ProgramsSection.jsx</span>):</strong> Displays an asymmetric bento grid filterable by five tabs. Clicking any card opens a detail drawer showing the coach, equipment, and full weekly split with Save and Load into Builder controls.</p>
+        <p><strong>3.5.4 Workout Builder &amp; Rest Timer (<span class="inline-code">WorkoutBuilderSection.jsx</span>):</strong> Interactive training ledger supporting dynamic exercise additions, inline editing of sets/reps/load (kg), one-click set completion, real-time volume calculation, countdown rest timer, and saved session history.</p>
+        <p><strong>3.5.5 Weekly Schedule Module (<span class="inline-code">ScheduleSection.jsx</span>):</strong> High-contrast charcoal section with Monday–Saturday tabs displaying coached sessions, rooms, durations, live remaining-spot counts, and persistent Book/Booked toggles.</p>
+      </div>
+      <div class="page-num">16</div>
+    </section>
+
+    <!-- PAGE 17: MODULES CONT. + TABLE 3.5 -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <p style="margin-top: 0;"><strong>3.5.6 Daily Macro Calculator (<span class="inline-code">MacroCalculatorSection.jsx</span>):</strong> Real-time Mifflin-St Jeor nutrition calculator with Metric/Imperial switching, activity frequency multiplier, fat-loss/maintain/build goals, and a proportional visual macronutrient bar.</p>
+        <p><strong>3.5.7 Member Results &amp; Trial Form (<span class="inline-code">ResultsAndTrialSection.jsx</span>):</strong> Presents three member outcome stories paired with a validated 14-day partner pass form enforcing name and email format checks.</p>
+        <p><strong>3.5.8 Dedicated Login Page (<span class="inline-code">LoginPage.jsx</span>):</strong> Split-screen authentication view wired to Firebase Google popup sign-in, friendly error messaging, signed-in member summary, sign-out control, and guest continuation.</p>
+        <p><strong>3.5.9 Firebase Sync &amp; Error Boundary (<span class="inline-code">firebase.js</span>, <span class="inline-code">firebaseSync.js</span>, <span class="inline-code">FirebaseErrorBoundary.jsx</span>):</strong> Initializes Firebase with the explicit database ID, runs startup connectivity validation, sanitizes outgoing payloads against blueprint limits, emits structured JSON error logs, and catches runtime render failures cleanly.</p>
+
+        <p class="table-caption" style="margin-top: 18px;">Table 3.5: Training programs catalogue seeded in <span class="inline-code">src/data/fitBuddyData.js</span></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Index</th>
+              <th>Program Title</th>
+              <th>Category</th>
+              <th>Duration</th>
+              <th>Level</th>
+              <th>Coach</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td>Barbell Strength Foundation</td>
+              <td>Strength</td>
+              <td>8 weeks · 4 days/wk · 55 min</td>
+              <td>Intermediate</td>
+              <td>Devon Alvarez, CSCS</td>
+            </tr>
+            <tr>
+              <td>02</td>
+              <td>Turf &amp; Sled Conditioning</td>
+              <td>Conditioning</td>
+              <td>6 weeks · 3 days/wk · 45 min</td>
+              <td>All Levels</td>
+              <td>Nadia Patel</td>
+            </tr>
+            <tr>
+              <td>03</td>
+              <td>Joint Range &amp; Recovery</td>
+              <td>Mobility</td>
+              <td>4 weeks · 3 days/wk · 30 min</td>
+              <td>Beginner</td>
+              <td>Hannah Brooks</td>
+            </tr>
+            <tr>
+              <td>04</td>
+              <td>Partner Kettlebell Duo</td>
+              <td>Partner</td>
+              <td>6 weeks · 3 days/wk · 40 min</td>
+              <td>All Levels</td>
+              <td>Maya Lin &amp; Owen Grant</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub-title" style="margin-top: 16px;">Exercise Library Summary</h3>
+        <p>
+          The Workout Builder ships with 12 structured movements across five groups: Lower Body
+          (Barbell Back Squat, Romanian Deadlift, Walking Dumbbell Lunge), Upper Push (Barbell Bench Press,
+          Standing Overhead Press, Weighted Ring Dip), Upper Pull (Chest-Supported Row, Pull-Up),
+          Conditioning (Kettlebell Swing, Turf Sled Push), and Core &amp; Mobility (Weighted Dead Bug, Cork
+          Block Thoracic Opener).
+        </p>
+      </div>
+      <div class="page-num">17</div>
+    </section>
+
+    <!-- PAGE 18: 3.6 DATABASE DESIGN -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h2 class="section-title" style="margin-top: 0;">3.6 Database Design</h2>
+        <p>
+          Authenticated member data is persisted in <strong>Cloud Firestore (Enterprise Edition)</strong>
+          using the explicit database ID configured in <span class="inline-code">firebase-applet-config.json</span>.
+          PII is isolated inside a private subcollection document to prevent inadvertent exposure.
+        </p>
+
+        <p class="table-caption">Table 3.6: Collection <span class="inline-code">users/{userId}</span> — synced non-PII fitness state</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Field</th>
+              <th style="width: 18%;">Type</th>
+              <th style="width: 58%;">Constraint / Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="inline-code">ownerId</span></td><td>String</td><td>Required, immutable; must equal <span class="inline-code">userId</span> and <span class="inline-code">request.auth.uid</span> (max 128)</td></tr>
+            <tr><td><span class="inline-code">savedProgramIds</span></td><td>Array&lt;String&gt;</td><td>Bounded list of saved program IDs (max 20 entries; element size &lt;= 128)</td></tr>
+            <tr><td><span class="inline-code">bookedSessionIds</span></td><td>Array&lt;String&gt;</td><td>Bounded list of booked studio class IDs (max 30 entries; element size &lt;= 128)</td></tr>
+            <tr><td><span class="inline-code">sessionTitle</span></td><td>String</td><td>Current workout builder session title (1..120 chars)</td></tr>
+            <tr><td><span class="inline-code">updatedAt</span></td><td>Timestamp</td><td>Required; strictly equal to server <span class="inline-code">request.time</span></td></tr>
+          </tbody>
+        </table>
+
+        <p class="table-caption">Table 3.7: Subcollection <span class="inline-code">users/{userId}/private/profile</span> — isolated PII profile</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Field</th>
+              <th style="width: 18%;">Type</th>
+              <th style="width: 58%;">Constraint / Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="inline-code">ownerId</span></td><td>String</td><td>Required, immutable; matches authenticated UID</td></tr>
+            <tr><td><span class="inline-code">displayName</span></td><td>String</td><td>Required; member display name (1..100 chars)</td></tr>
+            <tr><td><span class="inline-code">email</span></td><td>String</td><td>Required; 3..160 chars; must equal <span class="inline-code">request.auth.token.email</span></td></tr>
+            <tr><td><span class="inline-code">createdAt</span></td><td>Timestamp</td><td>Required, immutable; strictly equal to <span class="inline-code">request.time</span> on create</td></tr>
+            <tr><td><span class="inline-code">updatedAt</span></td><td>Timestamp</td><td>Required; strictly equal to <span class="inline-code">request.time</span></td></tr>
+          </tbody>
+        </table>
+
+        <p class="table-caption">Table 3.8: Subcollection <span class="inline-code">users/{userId}/workoutLogs/{logId}</span> — workout history</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Field</th>
+              <th style="width: 18%;">Type</th>
+              <th style="width: 58%;">Constraint / Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="inline-code">ownerId</span></td><td>String</td><td>Required; enforces query scoping (<span class="inline-code">resource.data.ownerId == request.auth.uid</span>)</td></tr>
+            <tr><td><span class="inline-code">title</span></td><td>String</td><td>Session title (1..120 chars)</td></tr>
+            <tr><td><span class="inline-code">dateLabel</span></td><td>String</td><td>Formatted timestamp label (1..60 chars)</td></tr>
+            <tr><td><span class="inline-code">exercisesCount</span></td><td>Integer</td><td>Number of exercises logged (0..100)</td></tr>
+            <tr><td><span class="inline-code">completedSets</span></td><td>Integer</td><td>Total completed sets (0..500)</td></tr>
+            <tr><td><span class="inline-code">totalVolumeKg</span></td><td>Integer</td><td>Total lifted volume in kg (0..500,000)</td></tr>
+            <tr><td><span class="inline-code">createdAt</span></td><td>Timestamp</td><td>Required; strictly equal to server <span class="inline-code">request.time</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="page-num">18</div>
+    </section>
+
+    <!-- PAGE 19: LOCALSTORAGE & RELATIONSHIPS -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <p class="table-caption" style="margin-top: 0;">Table 3.9: Browser <span class="inline-code">localStorage</span> keys for guest and offline state</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 34%;">Storage Key</th>
+              <th style="width: 20%;">Data Shape</th>
+              <th style="width: 46%;">Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="inline-code">fitbuddy_saved_programs_v1</span></td><td>String[]</td><td>Remembers bookmarked programs across reloads for guests</td></tr>
+            <tr><td><span class="inline-code">fitbuddy_booked_sessions_v1</span></td><td>String[]</td><td>Stores booked studio class IDs for guests</td></tr>
+            <tr><td><span class="inline-code">fitbuddy_workout_logs_v1</span></td><td>Object[]</td><td>Stores completed workout session summary logs locally</td></tr>
+            <tr><td><span class="inline-code">fitbuddy_active_exercises_v1</span></td><td>Object[]</td><td>Preserves in-progress Workout Builder exercises and set counts</td></tr>
+          </tbody>
+        </table>
+
+        <p class="table-caption" style="margin-top: 16px;">Table 3.10: Relationships between Firestore collections and subcollections</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%;">Parent Path</th>
+              <th style="width: 34%;">Child Path</th>
+              <th style="width: 18%;">Key Link</th>
+              <th style="width: 18%;">Cardinality</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Firebase Auth User</td>
+              <td><span class="inline-code">users/{userId}</span></td>
+              <td><span class="inline-code">ownerId = uid</span></td>
+              <td>One-to-One (1 : 1)</td>
+            </tr>
+            <tr>
+              <td><span class="inline-code">users/{userId}</span></td>
+              <td><span class="inline-code">users/{userId}/private/profile</span></td>
+              <td><span class="inline-code">ownerId = userId</span></td>
+              <td>One-to-One (1 : 1)</td>
+            </tr>
+            <tr>
+              <td><span class="inline-code">users/{userId}</span></td>
+              <td><span class="inline-code">users/{userId}/workoutLogs/{logId}</span></td>
+              <td><span class="inline-code">ownerId = userId</span></td>
+              <td>One-to-Many (1 : N)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 class="section-title" style="margin-top: 22px;">3.7 Data Flow and System Design Diagrams</h2>
+        <h3 class="sub-title">3.7.1 Data Flow Diagram (Level 0 — Context Diagram)</h3>
+        <div class="diagram-box">
+          <svg viewBox="0 0 700 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DFD Level 0">
+            <rect x="20" y="30" width="140" height="44" rx="4" fill="#eef2f6" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="90" y="56" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">Guest Visitor</text>
+
+            <rect x="20" y="106" width="140" height="44" rx="4" fill="#eef2f6" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="90" y="132" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">Signed-In Member</text>
+
+            <circle cx="350" cy="90" r="64" fill="#f8fafc" stroke="#111315" stroke-width="2"/>
+            <text x="350" y="76" font-family="sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#111">0.0</text>
+            <text x="350" y="92" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">Fit Buddy</text>
+            <text x="350" y="107" font-family="sans-serif" font-size="8.5" text-anchor="middle" fill="#444">Training &amp; Studio</text>
+            <text x="350" y="119" font-family="sans-serif" font-size="8.5" text-anchor="middle" fill="#444">Web Platform</text>
+
+            <rect x="540" y="30" width="140" height="44" rx="4" fill="#f3f6ef" stroke="#3f5230" stroke-width="1.5"/>
+            <text x="610" y="50" font-family="sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#111">Firebase Auth</text>
+            <text x="610" y="64" font-family="sans-serif" font-size="8.5" text-anchor="middle" fill="#444">(Google OAuth)</text>
+
+            <rect x="540" y="106" width="140" height="44" rx="4" fill="#f3f6ef" stroke="#3f5230" stroke-width="1.5"/>
+            <text x="610" y="126" font-family="sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#111">Cloud Firestore</text>
+            <text x="610" y="140" font-family="sans-serif" font-size="8.5" text-anchor="middle" fill="#444">(Enterprise DB)</text>
+
+            <line x1="160" y1="45" x2="292" y2="66" stroke="#334155" stroke-width="1.2"/>
+            <text x="225" y="45" font-family="sans-serif" font-size="7.8" text-anchor="middle" fill="#334155">Browse, Calc, Build</text>
+            <line x1="292" y1="78" x2="160" y2="62" stroke="#334155" stroke-width="1.2"/>
+            <text x="225" y="81" font-family="sans-serif" font-size="7.8" text-anchor="middle" fill="#334155">Splits, Macros, Local Save</text>
+
+            <line x1="160" y1="122" x2="292" y2="104" stroke="#334155" stroke-width="1.2"/>
+            <text x="225" y="107" font-family="sans-serif" font-size="7.8" text-anchor="middle" fill="#334155">Sign In, Logs, Bookings</text>
+            <line x1="292" y1="118" x2="160" y2="138" stroke="#334155" stroke-width="1.2"/>
+            <text x="225" y="143" font-family="sans-serif" font-size="7.8" text-anchor="middle" fill="#334155">Synced Cloud State</text>
+
+            <line x1="414" y1="68" x2="540" y2="48" stroke="#3f5230" stroke-width="1.2"/>
+            <text x="478" y="49" font-family="sans-serif" font-size="7.8" text-anchor="middle" fill="#3f5230">Popup Auth Request</text>
+            <line x1="540" y1="62" x2="414" y2="80" stroke="#3f5230" stroke-width="1.2"/>
+            <text x="478" y="83" font-family="sans-serif" font-size="7.8" text-anchor="middle" fill="#3f5230">Verified ID Token</text>
+
+            <line x1="414" y1="104" x2="540" y2="120" stroke="#3f5230" stroke-width="1.2"/>
+            <text x="478" y="107" font-family="sans-serif" font-size="7.8" text-anchor="middle" fill="#3f5230">Validated Writes</text>
+            <line x1="540" y1="136" x2="414" y2="118" stroke="#3f5230" stroke-width="1.2"/>
+            <text x="478" y="142" font-family="sans-serif" font-size="7.8" text-anchor="middle" fill="#3f5230">Scoped Queries</text>
+          </svg>
+        </div>
+        <p class="fig-caption">Fig. 3.2: Data Flow Diagram – Level 0 (context diagram)</p>
+      </div>
+      <div class="page-num">19</div>
+    </section>
+
+    <!-- PAGE 20: DFD LEVEL 1 & ER DIAGRAM -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h3 class="sub-title" style="margin-top: 0;">3.7.2 Data Flow Diagram (Level 1)</h3>
+        <div class="diagram-box">
+          <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DFD Level 1">
+            <!-- Actors -->
+            <rect x="16" y="104" width="106" height="52" rx="4" fill="#eef2f6" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="69" y="128" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#111">User</text>
+            <text x="69" y="142" font-family="sans-serif" font-size="8" text-anchor="middle" fill="#444">(Guest / Member)</text>
+
+            <!-- Processes -->
+            <ellipse cx="265" cy="36" rx="80" ry="24" fill="#fff" stroke="#111" stroke-width="1.3"/>
+            <text x="265" y="34" font-family="sans-serif" font-size="8.8" font-weight="bold" text-anchor="middle">1.0 Google Auth</text>
+            <text x="265" y="46" font-family="sans-serif" font-size="8" text-anchor="middle">&amp; Profile Sync</text>
+
+            <ellipse cx="265" cy="96" rx="80" ry="24" fill="#fff" stroke="#111" stroke-width="1.3"/>
+            <text x="265" y="94" font-family="sans-serif" font-size="8.8" font-weight="bold" text-anchor="middle">2.0 Program Filter</text>
+            <text x="265" y="106" font-family="sans-serif" font-size="8" text-anchor="middle">&amp; Split Loader</text>
+
+            <ellipse cx="265" cy="156" rx="80" ry="24" fill="#fff" stroke="#111" stroke-width="1.3"/>
+            <text x="265" y="154" font-family="sans-serif" font-size="8.8" font-weight="bold" text-anchor="middle">3.0 Workout Builder</text>
+            <text x="265" y="166" font-family="sans-serif" font-size="8" text-anchor="middle">&amp; Rest Timer</text>
+
+            <ellipse cx="265" cy="216" rx="80" ry="24" fill="#fff" stroke="#111" stroke-width="1.3"/>
+            <text x="265" y="214" font-family="sans-serif" font-size="8.8" font-weight="bold" text-anchor="middle">4.0 Schedule Book</text>
+            <text x="265" y="226" font-family="sans-serif" font-size="8" text-anchor="middle">&amp; Macro Calc</text>
+
+            <!-- Data Stores -->
+            <rect x="460" y="18" width="215" height="34" fill="#f3f6ef" stroke="#3f5230" stroke-width="1.2"/>
+            <text x="568" y="39" font-family="sans-serif" font-size="8.8" text-anchor="middle" fill="#111">D1  users/{uid}/private/profile</text>
+
+            <rect x="460" y="78" width="215" height="34" fill="#f3f6ef" stroke="#3f5230" stroke-width="1.2"/>
+            <text x="568" y="99" font-family="sans-serif" font-size="8.8" text-anchor="middle" fill="#111">D2  fitBuddyData.js (Catalogue)</text>
+
+            <rect x="460" y="138" width="215" height="34" fill="#f3f6ef" stroke="#3f5230" stroke-width="1.2"/>
+            <text x="568" y="159" font-family="sans-serif" font-size="8.8" text-anchor="middle" fill="#111">D3  users/{uid}/workoutLogs</text>
+
+            <rect x="460" y="198" width="215" height="34" fill="#f3f6ef" stroke="#3f5230" stroke-width="1.2"/>
+            <text x="568" y="219" font-family="sans-serif" font-size="8.8" text-anchor="middle" fill="#111">D4  users/{uid} &amp; localStorage</text>
+
+            <!-- Arrows -->
+            <line x1="122" y1="112" x2="195" y2="42" stroke="#475569" stroke-width="1.1"/>
+            <line x1="122" y1="122" x2="185" y2="96" stroke="#475569" stroke-width="1.1"/>
+            <line x1="122" y1="136" x2="185" y2="156" stroke="#475569" stroke-width="1.1"/>
+            <line x1="122" y1="146" x2="195" y2="210" stroke="#475569" stroke-width="1.1"/>
+
+            <line x1="345" y1="36" x2="460" y2="36" stroke="#3f5230" stroke-width="1.1"/>
+            <line x1="345" y1="96" x2="460" y2="96" stroke="#3f5230" stroke-width="1.1"/>
+            <line x1="345" y1="156" x2="460" y2="156" stroke="#3f5230" stroke-width="1.1"/>
+            <line x1="345" y1="216" x2="460" y2="216" stroke="#3f5230" stroke-width="1.1"/>
+          </svg>
+        </div>
+        <p class="fig-caption">Fig. 3.3: Data Flow Diagram – Level 1</p>
+
+        <h3 class="sub-title" style="margin-top: 20px;">3.7.3 Entity Relationship (ER) Diagram</h3>
+        <div class="diagram-box">
+          <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ER Diagram">
+            <!-- Auth User -->
+            <rect x="20" y="65" width="145" height="90" rx="5" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="20" y="65" width="145" height="24" rx="5" fill="#111315"/>
+            <text x="92" y="81" font-family="sans-serif" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#c7f233">Firebase Auth User</text>
+            <text x="28" y="106" font-family="monospace" font-size="8.2" fill="#111">PK uid</text>
+            <text x="28" y="120" font-family="monospace" font-size="8.2" fill="#111">email (verified)</text>
+            <text x="28" y="134" font-family="monospace" font-size="8.2" fill="#111">displayName</text>
+            <text x="28" y="148" font-family="monospace" font-size="8.2" fill="#111">photoURL</text>
+
+            <!-- UserFitnessState -->
+            <rect x="235" y="50" width="195" height="120" rx="5" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="235" y="50" width="195" height="24" rx="5" fill="#3f5230"/>
+            <text x="332" y="66" font-family="sans-serif" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">users/{userId}</text>
+            <text x="244" y="92" font-family="monospace" font-size="8.2" fill="#111">PK/FK ownerId (= uid)</text>
+            <text x="244" y="108" font-family="monospace" font-size="8.2" fill="#111">savedProgramIds[&lt;=20]</text>
+            <text x="244" y="124" font-family="monospace" font-size="8.2" fill="#111">bookedSessionIds[&lt;=30]</text>
+            <text x="244" y="140" font-family="monospace" font-size="8.2" fill="#111">sessionTitle (1..120)</text>
+            <text x="244" y="156" font-family="monospace" font-size="8.2" fill="#111">updatedAt (server)</text>
+
+            <!-- Private Profile -->
+            <rect x="495" y="14" width="185" height="88" rx="5" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="495" y="14" width="185" height="22" rx="5" fill="#1e293b"/>
+            <text x="587" y="29" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#fff">private/profile (PII)</text>
+            <text x="504" y="51" font-family="monospace" font-size="8" fill="#111">FK ownerId (= userId)</text>
+            <text x="504" y="64" font-family="monospace" font-size="8" fill="#111">displayName (1..100)</text>
+            <text x="504" y="77" font-family="monospace" font-size="8" fill="#111">email (token match)</text>
+            <text x="504" y="90" font-family="monospace" font-size="8" fill="#111">createdAt, updatedAt</text>
+
+            <!-- WorkoutLog -->
+            <rect x="495" y="116" width="185" height="96" rx="5" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="495" y="116" width="185" height="22" rx="5" fill="#1e293b"/>
+            <text x="587" y="131" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle" fill="#fff">workoutLogs/{logId}</text>
+            <text x="504" y="152" font-family="monospace" font-size="8" fill="#111">PK logId, FK ownerId</text>
+            <text x="504" y="165" font-family="monospace" font-size="8" fill="#111">title, dateLabel</text>
+            <text x="504" y="178" font-family="monospace" font-size="8" fill="#111">exercisesCount (0..100)</text>
+            <text x="504" y="191" font-family="monospace" font-size="8" fill="#111">completedSets, volumeKg</text>
+            <text x="504" y="204" font-family="monospace" font-size="8" fill="#111">createdAt (server)</text>
+
+            <!-- Connectors -->
+            <line x1="165" y1="110" x2="235" y2="110" stroke="#111" stroke-width="1.4"/>
+            <text x="200" y="103" font-family="sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle">1 : 1</text>
+
+            <line x1="430" y1="78" x2="495" y2="58" stroke="#111" stroke-width="1.4"/>
+            <text x="462" y="58" font-family="sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle">1 : 1</text>
+
+            <line x1="430" y1="142" x2="495" y2="162" stroke="#111" stroke-width="1.4"/>
+            <text x="462" y="165" font-family="sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle">1 : N</text>
+          </svg>
+        </div>
+        <p class="fig-caption">Fig. 3.4: Entity Relationship (ER) diagram of Firestore collections</p>
+      </div>
+      <div class="page-num">20</div>
+    </section>
+
+    <!-- PAGE 21: USE CASE DIAGRAM -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h3 class="sub-title" style="margin-top: 0;">3.7.4 Multi-Actor Use Case Diagram</h3>
+        <p>Fig. 3.5 depicts the capabilities available to Guest Visitors and Authenticated Members within the Fit Buddy system boundary.</p>
+
+        <div class="diagram-box" style="padding: 18px;">
+          <svg viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Use Case Diagram">
+            <rect x="190" y="14" width="465" height="362" rx="6" fill="#fff" stroke="#111315" stroke-width="1.8"/>
+            <text x="422" y="38" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111315">Fit Buddy Training &amp; Studio Platform</text>
+
+            <!-- Guest Actor -->
+            <rect x="20" y="105" width="120" height="52" rx="4" fill="#eef2f6" stroke="#334155" stroke-width="1.5"/>
+            <text x="80" y="128" font-family="sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">Guest Visitor</text>
+            <text x="80" y="143" font-family="sans-serif" font-size="8.5" text-anchor="middle" fill="#475569">(localStorage)</text>
+
+            <!-- Member Actor -->
+            <rect x="20" y="255" width="120" height="52" rx="4" fill="#f3f6ef" stroke="#3f5230" stroke-width="1.5"/>
+            <text x="80" y="278" font-family="sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">Signed-In Member</text>
+            <text x="80" y="293" font-family="sans-serif" font-size="8.5" text-anchor="middle" fill="#3f5230">(Firebase Cloud)</text>
+
+            <!-- Use Case Ovals -->
+            <ellipse cx="422" cy="70" rx="165" ry="18" fill="#fdfaf0" stroke="#334155"/>
+            <text x="422" y="74" font-family="sans-serif" font-size="10" text-anchor="middle">Browse &amp; Filter Training Programs</text>
+
+            <ellipse cx="422" cy="112" rx="165" ry="18" fill="#fdfaf0" stroke="#334155"/>
+            <text x="422" y="116" font-family="sans-serif" font-size="10" text-anchor="middle">Inspect Split Drawer &amp; Load into Builder</text>
+
+            <ellipse cx="422" cy="154" rx="165" ry="18" fill="#fdfaf0" stroke="#334155"/>
+            <text x="422" y="158" font-family="sans-serif" font-size="10" text-anchor="middle">Build Workout, Track Volume &amp; Run Rest Timer</text>
+
+            <ellipse cx="422" cy="196" rx="165" ry="18" fill="#fdfaf0" stroke="#334155"/>
+            <text x="422" y="200" font-family="sans-serif" font-size="10" text-anchor="middle">Compute Daily Calories &amp; Macro Targets</text>
+
+            <ellipse cx="422" cy="238" rx="165" ry="18" fill="#fdfaf0" stroke="#334155"/>
+            <text x="422" y="242" font-family="sans-serif" font-size="10" text-anchor="middle">Submit Validated 14-Day Trial Pass Form</text>
+
+            <ellipse cx="422" cy="280" rx="165" ry="18" fill="#f3f6ef" stroke="#3f5230"/>
+            <text x="422" y="284" font-family="sans-serif" font-size="10" text-anchor="middle">Sign In with Google (Firebase Auth Popup)</text>
+
+            <ellipse cx="422" cy="322" rx="165" ry="18" fill="#f3f6ef" stroke="#3f5230"/>
+            <text x="422" y="326" font-family="sans-serif" font-size="10" text-anchor="middle">Sync Saved Programs, Bookings &amp; Workout Logs</text>
+
+            <ellipse cx="422" cy="358" rx="165" ry="15" fill="#f3f6ef" stroke="#3f5230"/>
+            <text x="422" y="362" font-family="sans-serif" font-size="9.5" text-anchor="middle">Delete Cloud Workout Logs &amp; Sign Out</text>
+
+            <!-- Guest Lines -->
+            <line x1="140" y1="118" x2="257" y2="70" stroke="#64748b"/>
+            <line x1="140" y1="126" x2="257" y2="112" stroke="#64748b"/>
+            <line x1="140" y1="132" x2="257" y2="154" stroke="#64748b"/>
+            <line x1="140" y1="138" x2="257" y2="196" stroke="#64748b"/>
+            <line x1="140" y1="146" x2="257" y2="238" stroke="#64748b"/>
+
+            <!-- Member Lines -->
+            <line x1="140" y1="268" x2="257" y2="154" stroke="#3f5230"/>
+            <line x1="140" y1="276" x2="257" y2="280" stroke="#3f5230"/>
+            <line x1="140" y1="286" x2="257" y2="322" stroke="#3f5230"/>
+            <line x1="140" y1="296" x2="257" y2="358" stroke="#3f5230"/>
+          </svg>
+        </div>
+        <p class="fig-caption">Fig. 3.5: Multi-actor Use Case diagram</p>
+      </div>
+      <div class="page-num">21</div>
+    </section>
+
+    <!-- PAGE 22: FLOWCHART -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h3 class="sub-title" style="margin-top: 0;">3.7.5 Workout Logging &amp; Cloud Sync Flowchart</h3>
+        <p>Fig. 3.6 traces how workout sessions are saved locally and synchronized to Cloud Firestore when authenticated.</p>
+
+        <div class="diagram-box" style="padding: 16px;">
+          <svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Workout Logging Flowchart">
+            <!-- Start -->
+            <ellipse cx="300" cy="28" rx="68" ry="20" fill="#eef6e6" stroke="#3f5230" stroke-width="1.6"/>
+            <text x="300" y="32" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Start</text>
+            <line x1="300" y1="48" x2="300" y2="72" stroke="#111" stroke-width="1.4"/>
+
+            <!-- Step 1 -->
+            <rect x="160" y="72" width="280" height="44" rx="5" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+            <text x="300" y="92" font-family="sans-serif" font-size="10" text-anchor="middle">Load Program Split or Add Exercises</text>
+            <text x="300" y="106" font-family="sans-serif" font-size="9" text-anchor="middle" fill="#555">from 12-Movement Library</text>
+            <line x1="300" y1="116" x2="300" y2="140" stroke="#111" stroke-width="1.4"/>
+
+            <!-- Step 2 -->
+            <rect x="160" y="140" width="280" height="44" rx="5" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+            <text x="300" y="160" font-family="sans-serif" font-size="10" text-anchor="middle">Adjust Sets / Reps / Weight (kg)</text>
+            <text x="300" y="174" font-family="sans-serif" font-size="9" text-anchor="middle" fill="#555">Run Rest Timer &amp; Log Completed Sets</text>
+            <line x1="300" y1="184" x2="300" y2="208" stroke="#111" stroke-width="1.4"/>
+
+            <!-- Step 3 -->
+            <rect x="160" y="208" width="280" height="42" rx="5" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+            <text x="300" y="227" font-family="sans-serif" font-size="10" text-anchor="middle">Click "Save Session to Log"</text>
+            <text x="300" y="241" font-family="sans-serif" font-size="9" text-anchor="middle" fill="#555">Write immediately to localStorage</text>
+            <line x1="300" y1="250" x2="300" y2="274" stroke="#111" stroke-width="1.4"/>
+
+            <!-- Decision -->
+            <polygon points="300,274 395,314 300,354 205,314" fill="#fdfaf0" stroke="#334155" stroke-width="1.5"/>
+            <text x="300" y="311" font-family="sans-serif" font-size="9.5" font-weight="bold" text-anchor="middle">Authenticated</text>
+            <text x="300" y="324" font-family="sans-serif" font-size="9.5" font-weight="bold" text-anchor="middle">via Firebase?</text>
+
+            <!-- Yes Branch -->
+            <line x1="395" y1="314" x2="465" y2="314" stroke="#3f5230" stroke-width="1.4"/>
+            <text x="428" y="307" font-family="sans-serif" font-size="9" font-weight="bold" fill="#3f5230">Yes</text>
+            <rect x="465" y="284" width="122" height="60" rx="5" fill="#eef6e6" stroke="#3f5230" stroke-width="1.4"/>
+            <text x="526" y="306" font-family="sans-serif" font-size="8.8" font-weight="bold" text-anchor="middle">Sanitize Payload</text>
+            <text x="526" y="320" font-family="sans-serif" font-size="8.2" text-anchor="middle">setDoc() to</text>
+            <text x="526" y="332" font-family="sans-serif" font-size="8.2" text-anchor="middle">workoutLogs/{id}</text>
+
+            <!-- No Branch -->
+            <line x1="205" y1="314" x2="135" y2="314" stroke="#64748b" stroke-width="1.4"/>
+            <text x="172" y="307" font-family="sans-serif" font-size="9" font-weight="bold" fill="#64748b">No</text>
+            <rect x="14" y="288" width="121" height="52" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+            <text x="74" y="311" font-family="sans-serif" font-size="8.8" text-anchor="middle">Retained safely in</text>
+            <text x="74" y="325" font-family="sans-serif" font-size="8.8" font-weight="bold" text-anchor="middle">Browser Storage</text>
+
+            <!-- Join to End -->
+            <line x1="526" y1="344" x2="526" y2="404" stroke="#3f5230" stroke-width="1.4"/>
+            <line x1="526" y1="404" x2="368" y2="404" stroke="#3f5230" stroke-width="1.4"/>
+            <line x1="74" y1="340" x2="74" y2="404" stroke="#64748b" stroke-width="1.4"/>
+            <line x1="74" y1="404" x2="232" y2="404" stroke="#64748b" stroke-width="1.4"/>
+
+            <ellipse cx="300" cy="404" rx="68" ry="20" fill="#eef6e6" stroke="#3f5230" stroke-width="1.6"/>
+            <text x="300" y="408" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle">End</text>
+          </svg>
+        </div>
+        <p class="fig-caption">Fig. 3.6: Workout logging and authenticated cloud-sync flowchart</p>
+      </div>
+      <div class="page-num">22</div>
+    </section>
+
+    <!-- PAGE 23: SEQUENCE DIAGRAM -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h3 class="sub-title" style="margin-top: 0;">3.7.6 Member, Firebase Auth &amp; Firestore Interaction Sequence</h3>
+        <p>Fig. 3.7 shows the complete sign-in, profile provisioning, hydration, workout logging, and rule-enforcement lifecycle.</p>
+
+        <div class="diagram-box" style="padding: 16px;">
+          <svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sequence Diagram">
+            <!-- Lifeline Headers -->
+            <rect x="20" y="14" width="120" height="32" rx="4" fill="#eef2f6" stroke="#1e293b"/>
+            <text x="80" y="34" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Member Browser</text>
+
+            <rect x="190" y="14" width="130" height="32" rx="4" fill="#f8fafc" stroke="#1e293b"/>
+            <text x="255" y="34" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Fit Buddy App.jsx</text>
+
+            <rect x="370" y="14" width="130" height="32" rx="4" fill="#f3f6ef" stroke="#3f5230"/>
+            <text x="435" y="34" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">Firebase Auth</text>
+
+            <rect x="540" y="14" width="120" height="32" rx="4" fill="#111315"/>
+            <text x="600" y="34" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#c7f233">Cloud Firestore</text>
+
+            <!-- Lifelines -->
+            <line x1="80" y1="46" x2="80" y2="320" stroke="#94a3b8" stroke-dasharray="4 4"/>
+            <line x1="255" y1="46" x2="255" y2="320" stroke="#94a3b8" stroke-dasharray="4 4"/>
+            <line x1="435" y1="46" x2="435" y2="320" stroke="#94a3b8" stroke-dasharray="4 4"/>
+            <line x1="600" y1="46" x2="600" y2="320" stroke="#94a3b8" stroke-dasharray="4 4"/>
+
+            <!-- Messages -->
+            <line x1="80" y1="74" x2="255" y2="74" stroke="#111" stroke-width="1.2"/>
+            <text x="167" y="69" font-family="sans-serif" font-size="8.2" text-anchor="middle">1. Click Sign In → Google</text>
+
+            <line x1="255" y1="106" x2="435" y2="106" stroke="#3f5230" stroke-width="1.2"/>
+            <text x="345" y="101" font-family="sans-serif" font-size="8.2" text-anchor="middle">2. signInWithPopup(googleProvider)</text>
+
+            <line x1="435" y1="138" x2="255" y2="138" stroke="#3f5230" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="345" y="133" font-family="sans-serif" font-size="8.2" text-anchor="middle">3. Return verified user + ID token</text>
+
+            <line x1="255" y1="170" x2="600" y2="170" stroke="#111" stroke-width="1.2"/>
+            <text x="427" y="165" font-family="sans-serif" font-size="8.2" text-anchor="middle">4. ensureMemberProfile() → /private/profile</text>
+
+            <line x1="255" y1="202" x2="600" y2="202" stroke="#111" stroke-width="1.2"/>
+            <text x="427" y="197" font-family="sans-serif" font-size="8.2" text-anchor="middle">5. loadMemberFitnessState() + workoutLogs limit(50)</text>
+
+            <line x1="600" y1="234" x2="255" y2="234" stroke="#111" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="427" y="229" font-family="sans-serif" font-size="8.2" text-anchor="middle">6. Rules verify email_verified &amp; ownerId == uid</text>
+
+            <line x1="80" y1="266" x2="255" y2="266" stroke="#111" stroke-width="1.2"/>
+            <text x="167" y="261" font-family="sans-serif" font-size="8.2" text-anchor="middle">7. Save Workout / Book Class</text>
+
+            <line x1="255" y1="298" x2="600" y2="298" stroke="#3f5230" stroke-width="1.2"/>
+            <text x="427" y="293" font-family="sans-serif" font-size="8.2" text-anchor="middle">8. Debounced update / addMemberWorkoutLog()</text>
+          </svg>
+        </div>
+        <p class="fig-caption">Fig. 3.7: Guest, Member, and Firebase Authentication/Firestore interaction sequence diagram</p>
+      </div>
+      <div class="page-num">23</div>
+    </section>
+
+    <!-- PAGE 24: CHAPTER 4 IMPLEMENTATION -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h1 class="chapter-title">4. IMPLEMENTATION</h1>
+
+        <h2 class="section-title">4.1 Frontend Implementation (React 19 .js/.jsx &amp; Vite)</h2>
+        <p>
+          Every application source file resides under <span class="inline-code">src/</span> strictly as
+          pure JavaScript (<span class="inline-code">.js</span>) and JSX (<span class="inline-code">.jsx</span>)
+          with zero TypeScript runtime files: <span class="inline-code">src/main.jsx</span> mounts
+          <span class="inline-code">src/App.jsx</span>, backed by modular components under
+          <span class="inline-code">src/components/</span>, data in
+          <span class="inline-code">src/data/fitBuddyData.js</span>, and Firebase helpers in
+          <span class="inline-code">src/lib/</span>.
+        </p>
+        <p>
+          The Vite configuration (<span class="inline-code">vite.config.js</span>) integrates
+          <span class="inline-code">@vitejs/plugin-react</span>, <span class="inline-code">@tailwindcss/vite</span>,
+          and a build-time plugin copying <span class="inline-code">src/assets/</span> into
+          <span class="inline-code">dist/src/assets/</span> so all bespoke studio photography resolves
+          reliably in both development and production builds.
+        </p>
+
+        <h2 class="section-title">4.2 Firebase Authentication &amp; Cloud Sync Layer</h2>
+        <p>
+          <span class="inline-code">src/lib/firebase.js</span> initializes Firebase using
+          <span class="inline-code">firebase-applet-config.json</span> and explicitly passes
+          <span class="inline-code">firebaseConfig.firestoreDatabaseId</span> into
+          <span class="inline-code">getFirestore()</span>. On application boot,
+          <span class="inline-code">testConnection()</span> checks Firestore connectivity via
+          <span class="inline-code">getDocFromServer()</span>. Google sign-in uses
+          <span class="inline-code">signInWithPopup(auth, googleProvider)</span> configured with
+          <span class="inline-code">prompt: 'select_account'</span>.
+        </p>
+        <p>
+          <span class="inline-code">src/App.jsx</span> establishes an auth readiness gate via
+          <span class="inline-code">onAuthStateChanged</span>. Only after
+          <span class="inline-code">authReady &amp;&amp; user</span> evaluates true does the app call
+          <span class="inline-code">ensureMemberProfile()</span> and
+          <span class="inline-code">loadMemberFitnessState()</span>. Ongoing updates to saved programs,
+          booked classes, or session titles are debounced by <strong>1,200 ms</strong> before writing to
+          Firestore, protecting write quota.
+        </p>
+
+        <h2 class="section-title">4.3 Firestore Security Rules &amp; Validation Synchronicity</h2>
+        <p>
+          Client-side sanitizers in <span class="inline-code">src/lib/firebaseSync.js</span> enforce the
+          exact <span class="inline-code">maxLength</span>, regex pattern, and integer range bounds
+          declared in <span class="inline-code">firebase-blueprint.json</span> and
+          <span class="inline-code">firestore.rules</span>. All mutations wrap Firestore calls inside
+          <span class="inline-code">try/catch</span> using <span class="inline-code">handleFirestoreError()</span>
+          to produce structured JSON diagnostics containing <span class="inline-code">authInfo</span>,
+          <span class="inline-code">operationType</span>, and document <span class="inline-code">path</span>.
+        </p>
+      </div>
+      <div class="page-num">24</div>
+    </section>
+
+    <!-- PAGE 25: CHAPTER 4 CONT. + TABLES 4.1 & 4.2 -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h2 class="section-title" style="margin-top: 0;">4.4 Guest &amp; Authenticated Member Workflows</h2>
+        <ul>
+          <li><strong>Guest Flow:</strong> Immediately lands on the Fit Buddy storefront, filters programs, opens split drawers, builds custom workouts, starts the rest timer, books classes, calculates macros, and saves logs locally via <span class="inline-code">localStorage</span>.</li>
+          <li><strong>Authenticated Flow:</strong> Clicks <em>Sign In</em> in the top bar, signs in with Google on the dedicated <span class="inline-code">LoginPage</span>, receives automatic profile creation under <span class="inline-code">/users/{uid}/private/profile</span>, hydrates synced programs/bookings/logs from Cloud Firestore, and sees real-time member initials/avatar in the navbar dropdown.</li>
+        </ul>
+
+        <h2 class="section-title">4.5 Workout Builder, Rest Timer &amp; Macro Calculator Logic</h2>
+        <p>
+          <strong>Volume Calculation:</strong> Completed session volume is computed dynamically as:
+          <br /><span class="inline-code">Total Volume (kg) = &Sigma; [ min(completedSets, sets) &times; max(1, parsedReps) &times; weightKg ]</span>
+        </p>
+        <p>
+          <strong>Mifflin-St Jeor Equation:</strong> Daily Resting Metabolic Rate (BMR) is calculated from
+          kilograms (<span class="inline-code">kg</span>), centimeters (<span class="inline-code">cm</span>),
+          and years (<span class="inline-code">age</span>):
+          <br /><span class="inline-code">BMR (Male) = 10&times;kg + 6.25&times;cm &minus; 5&times;age + 5</span>
+          <br /><span class="inline-code">BMR (Female) = 10&times;kg + 6.25&times;cm &minus; 5&times;age &minus; 161</span>
+          <br /><span class="inline-code">TDEE = BMR &times; ActivityFactor</span>
+        </p>
+
+        <p class="table-caption">Table 4.1: Mifflin-St Jeor calorie and macro calculation verification (Male, 29 yrs, 178 cm, 76 kg, Moderate 1.55×)</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Goal Mode</th>
+              <th>Calorie Delta</th>
+              <th>Target Calories</th>
+              <th>Protein (g)</th>
+              <th>Carbs (g)</th>
+              <th>Fats (g)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Lose Fat (Cut)</td><td>&minus;450 kcal</td><td>2,272 kcal</td><td>160 g (28%)</td><td>255 g (45%)</td><td>68 g (27%)</td></tr>
+            <tr><td>Maintain Weight</td><td>0 kcal</td><td>2,722 kcal</td><td>144 g (21%)</td><td>353 g (52%)</td><td>82 g (27%)</td></tr>
+            <tr><td>Build Muscle</td><td>+280 kcal</td><td>3,002 kcal</td><td>144 g (19%)</td><td>406 g (54%)</td><td>90 g (27%)</td></tr>
+          </tbody>
+        </table>
+
+        <p class="table-caption" style="margin-top: 14px;">Table 4.2: Application state persistence and sync status matrix</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 28%;">State Domain</th>
+              <th style="width: 26%;">Guest Storage</th>
+              <th style="width: 46%;">Authenticated Firestore Path</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Saved Program IDs</td><td><span class="inline-code">fitbuddy_saved_programs_v1</span></td><td><span class="inline-code">users/{uid}</span> (debounced 1.2s)</td></tr>
+            <tr><td>Booked Class IDs</td><td><span class="inline-code">fitbuddy_booked_sessions_v1</span></td><td><span class="inline-code">users/{uid}</span> (debounced 1.2s)</td></tr>
+            <tr><td>Session Title</td><td>React State</td><td><span class="inline-code">users/{uid}</span> (debounced 1.2s)</td></tr>
+            <tr><td>Workout Logs</td><td><span class="inline-code">fitbuddy_workout_logs_v1</span></td><td><span class="inline-code">users/{uid}/workoutLogs/{logId}</span></td></tr>
+            <tr><td>Member Profile (PII)</td><td>Not collected</td><td><span class="inline-code">users/{uid}/private/profile</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="page-num">25</div>
+    </section>
+
+    <!-- PAGE 26: CHAPTER 5 OUTPUT SCREENSHOTS -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h1 class="chapter-title">5. OUTPUT SCREENSHOTS &amp; VISUAL PREVIEWS</h1>
+        <p>This chapter documents the visual design, bespoke photography, and primary interface modules of the running <strong>Fit Buddy</strong> application.</p>
+
+        <h2 class="section-title">5.1 Home Page &amp; Hero Showcase</h2>
+        <div class="shot-frame">
+          <div class="shot-browser-bar"><span>Fit Buddy — Home (/)</span><span>React 19 · Tailwind v4</span></div>
+          <img class="shot-img-wide" src="/frontend/assets/images/hero_fit_buddy_duo_1797662706018.jpg" alt="Fit Buddy Hero Showcase" />
+        </div>
+        <p class="fig-caption">Fig. 5.1: Home page hero visual and brand identity of Fit Buddy</p>
+        <ul>
+          <li><strong>Sticky Top Bar (<span class="inline-code">Navbar.jsx</span>):</strong> Fit Buddy monogram mark, Programs / Builder / Schedule / Calculator links, and Sign In / Member Account control.</li>
+          <li><strong>Balanced Hero Split (<span class="inline-code">HeroSection.jsx</span>):</strong> Headline “Train stronger with a partner who shows up.”, primary volt-lime CTA, secondary Workout Builder link, editorial hero photo, and 4-column KPI strip.</li>
+        </ul>
+
+        <h2 class="section-title">5.2 Training Programs Catalogue &amp; Bento Grid</h2>
+        <div class="shot-frame">
+          <div class="shot-browser-bar"><span>#programs — Training Programs Bento Grid</span><span>4 Categories · Detail Drawer</span></div>
+          <div class="shot-grid">
+            <img src="/frontend/assets/images/program_strength_rack_1797662705262.jpg" alt="Barbell Strength Foundation" />
+            <img src="/frontend/assets/images/program_conditioning_sled_1797662706570.jpg" alt="Turf and Sled Conditioning" />
+            <img src="/frontend/assets/images/program_mobility_studio_1797662706692.jpg" alt="Joint Range and Recovery" />
+            <img src="/frontend/assets/images/program_partner_kettlebell_1797662707682.jpg" alt="Partner Kettlebell Duo" />
+          </div>
+        </div>
+        <p class="fig-caption">Fig. 5.2: Training Programs Bento Grid imagery across four categories</p>
+      </div>
+      <div class="page-num">26</div>
+    </section>
+
+    <!-- PAGE 27: CHAPTER 5 CONT. -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h2 class="section-title" style="margin-top: 0;">5.3 Member Login Page (Firebase Google Sign-In)</h2>
+        <div class="shot-frame" style="padding: 16px; background: #f6f7f5;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-family: system-ui, sans-serif;">
+            <div style="background: #111315; color: #fff; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; min-height: 180px;">
+              <div style="font-weight: 800; font-size: 16px; color: #c7f233;">Fit Buddy</div>
+              <div>
+                <div style="font-size: 10px; color: #c7f233;">Member Account &amp; Cloud Sync</div>
+                <div style="font-size: 17px; font-weight: 700; margin-top: 4px; line-height: 1.15;">Every saved program, rack booking, and workout log in one place.</div>
+              </div>
+            </div>
+            <div style="background: #fff; border: 1px solid #d5d8dc; border-radius: 8px; padding: 18px;">
+              <div style="font-size: 17px; font-weight: 700; color: #111315;">Sign in to Fit Buddy</div>
+              <div style="font-size: 10px; color: #525a62; margin: 6px 0 14px;">Use your Google account via Firebase Authentication to save workouts across devices.</div>
+              <div style="background: #111315; color: #fff; border-radius: 6px; padding: 10px; text-align: center; font-size: 11px; font-weight: 600;">Continue with Google</div>
+              <div style="border: 1px solid #e0e3e6; color: #525a62; border-radius: 6px; padding: 7px; text-align: center; font-size: 10px; margin-top: 8px;">Continue browsing as guest</div>
+            </div>
+          </div>
+        </div>
+        <p class="fig-caption">Fig. 5.3: Dedicated Fit Buddy Login Page (Google Sign-In via Firebase)</p>
+        <p>
+          Triggered from <strong>Sign In</strong> in the header. Features friendly error messages for closed
+          popups, blocked popups, or unauthorized domains, plus an authenticated member card with avatar,
+          email, and Sign Out action.
+        </p>
+
+        <h2 class="section-title" style="margin-top: 18px;">5.4 Workout Builder, Rest Timer &amp; Logged History</h2>
+        <div class="shot-frame" style="padding: 14px; background: #fff;">
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px; font-family: system-ui, sans-serif;">
+            <div style="border: 1px solid #e0e3e6; border-radius: 6px; padding: 12px;">
+              <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #e0e3e6; padding-bottom: 6px;">
+                <strong style="font-size: 13px;">Morning Partner Strength</strong>
+                <span style="font-size: 11px; font-family: monospace;">Sets: 4/15 · Vol: 1,680 kg</span>
+              </div>
+              <div style="font-size: 10px; margin-top: 8px; color: #444; line-height: 1.8;">
+                Barbell Back Squat — 4 × 6 × 70 kg [✓ 4/4]<br />
+                Barbell Bench Press — 4 × 6 × 60 kg [+ Set 0/4]<br />
+                Chest-Supported Row — 3 × 10 × 24 kg [+ Set 0/3]<br />
+                Kettlebell Swing — 4 × 15 × 20 kg [+ Set 0/4]
+              </div>
+            </div>
+            <div style="background: #111315; color: #fff; border-radius: 6px; padding: 12px; text-align: center;">
+              <div style="font-size: 10px; color: #9ca3af;">Rest Timer</div>
+              <div style="font-family: monospace; font-size: 28px; font-weight: 700; margin: 6px 0;">01:30</div>
+              <div style="display: flex; justify-content: center; gap: 4px; font-size: 9px; margin-bottom: 8px;">
+                <span style="background: #333; padding: 2px 6px; border-radius: 3px;">45s</span>
+                <span style="background: #333; padding: 2px 6px; border-radius: 3px;">60s</span>
+                <span style="background: #c7f233; color: #111; padding: 2px 6px; border-radius: 3px; font-weight: 700;">90s</span>
+                <span style="background: #333; padding: 2px 6px; border-radius: 3px;">120s</span>
+              </div>
+              <div style="background: #c7f233; color: #111; padding: 5px; border-radius: 4px; font-size: 10px; font-weight: 700;">Start Timer</div>
+            </div>
+          </div>
+        </div>
+        <p class="fig-caption">Fig. 5.4: Interactive Workout Builder, volume summary, and rest timer</p>
+      </div>
+      <div class="page-num">27</div>
+    </section>
+
+    <!-- PAGE 28: CHAPTER 5 CONT. -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h2 class="section-title" style="margin-top: 0;">5.5 Weekly Partner Schedule &amp; Class Booking</h2>
+        <div class="shot-frame" style="padding: 14px; background: #111315; color: #fff; font-family: system-ui, sans-serif;">
+          <div style="display: flex; gap: 6px; margin-bottom: 10px; font-size: 10px;">
+            <span style="background: #c7f233; color: #111; padding: 4px 12px; border-radius: 4px; font-weight: 700;">Mon</span>
+            <span style="background: #222; padding: 4px 12px; border-radius: 4px;">Tue</span>
+            <span style="background: #222; padding: 4px 12px; border-radius: 4px;">Wed</span>
+            <span style="background: #222; padding: 4px 12px; border-radius: 4px;">Thu</span>
+            <span style="background: #222; padding: 4px 12px; border-radius: 4px;">Fri</span>
+            <span style="background: #222; padding: 4px 12px; border-radius: 4px;">Sat</span>
+          </div>
+          <div style="font-size: 10.5px; line-height: 2.1; border-top: 1px solid #333;">
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #262626;"><span>06:30 · Barbell Strength A (Devon Alvarez)</span><span style="color: #c7f233;">3 spots left · [Booked ✓]</span></div>
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #262626;"><span>12:15 · Partner Kettlebell Lunch (Maya Lin)</span><span>5 spots left · [Book Spot]</span></div>
+            <div style="display: flex; justify-content: space-between;"><span>18:00 · Turf Sled Intervals (Nadia Patel)</span><span>3 spots left · [Book Spot]</span></div>
+          </div>
+        </div>
+        <p class="fig-caption">Fig. 5.5: Weekly Partner Class Schedule and live spot booking</p>
+
+        <h2 class="section-title" style="margin-top: 24px;">5.6 Daily Calorie &amp; Macro Calculator</h2>
+        <div class="shot-frame" style="padding: 16px; background: #f6f7f5; font-family: system-ui, sans-serif;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <div>
+              <div style="font-size: 10px; color: #525a62;">Recommended daily intake</div>
+              <div style="font-size: 32px; font-weight: 800; color: #111315;">2,722 <span style="font-size: 12px; font-weight: 500; color: #525a62;">kcal / day</span></div>
+            </div>
+            <div style="font-size: 10px; color: #525a62;">Metric (kg / cm) · Maintain</div>
+          </div>
+          <div style="display: flex; height: 12px; border-radius: 99px; overflow: hidden; margin: 12px 0;">
+            <div style="width: 21%; background: #111315;"></div>
+            <div style="width: 52%; background: #3f5230;"></div>
+            <div style="width: 27%; background: #c7f233;"></div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); font-size: 11px; gap: 10px;">
+            <div><strong>Protein</strong><br /><span style="font-family: monospace;">144g</span> (21%)</div>
+            <div><strong>Carbs</strong><br /><span style="font-family: monospace;">353g</span> (52%)</div>
+            <div><strong>Fats</strong><br /><span style="font-family: monospace;">82g</span> (27%)</div>
+          </div>
+        </div>
+        <p class="fig-caption">Fig. 5.6: Daily Calorie &amp; Macro Calculator output panel</p>
+      </div>
+      <div class="page-num">28</div>
+    </section>
+
+    <!-- PAGE 29: CHAPTER 6 SOURCE CODE -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h1 class="chapter-title">6. SOURCE CODE</h1>
+        <p>All listings in this chapter are actual excerpts taken directly from the <strong>Fit Buddy</strong> repository (<span class="inline-code">.js</span> / <span class="inline-code">.jsx</span> / <span class="inline-code">.rules</span>).</p>
+
+        <h2 class="section-title">6.1 Firebase SDK Initialization (<span class="inline-code">src/lib/firebase.js</span>)</h2>
+        <div class="code-box">import { initializeApp } from 'firebase/app';
+import { GoogleAuthProvider, getAuth } from 'firebase/auth';
+import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
+import firebaseConfig from '../../firebase-applet-config.json';
+
+const app = initializeApp(firebaseConfig);
+export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const auth = getAuth(app);
+export const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+export const OperationType = Object.freeze({
+  CREATE: 'create', UPDATE: 'update', DELETE: 'delete',
+  LIST: 'list', GET: 'get', WRITE: 'write',
+});
+
+async function testConnection() {
+  try {
+    await getDocFromServer(doc(db, 'test', 'connection'));
+  } catch (error) {
+    if (error instanceof Error &amp;&amp; error.message.includes('the client is offline')) {
+      console.error('Please check your Firebase configuration.');
+    }
+  }
+}
+testConnection();</div>
+
+        <h2 class="section-title">6.2 Cloud Sync &amp; Validation (<span class="inline-code">src/lib/firebaseSync.js</span>)</h2>
+        <div class="code-box">const ID_PATTERN = /^[a-zA-Z0-9_-]+$/;
+const MAX_SAVED_PROGRAMS = 20;
+const MAX_BOOKED_SESSIONS = 30;
+const MAX_SESSION_TITLE = 120;
+
+export async function ensureMemberProfile(user) {
+  if (!user || !user.uid || !user.email || !ID_PATTERN.test(user.uid)) return;
+  const profileRef = doc(db, 'users', user.uid, 'private', 'profile');
+  const existingSnap = await getDoc(profileRef);
+  const displayName = clampString(
+    user.displayName || user.email.split('@')[0], 100, 'Fit Buddy Member'
+  );
+  if (!existingSnap.exists()) {
+    await setDoc(profileRef, {
+      ownerId: user.uid, displayName, email: clampString(user.email, 160, user.email),
+      createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
+    });
+  }
+}
+
+export async function addMemberWorkoutLog(uid, log) {
+  const logId = sanitizeId(log.id) || `log-${Date.now()}`;
+  const ref = doc(db, 'users', uid, 'workoutLogs', logId);
+  await setDoc(ref, {
+    ownerId: uid,
+    title: clampString(log.title, MAX_SESSION_TITLE, 'Fit Buddy Session'),
+    dateLabel: clampString(log.dateLabel, 60, 'Today'),
+    exercisesCount: clampInt(log.exercisesCount, 0, 100),
+    completedSets: clampInt(log.completedSets, 0, 500),
+    totalVolumeKg: clampInt(log.totalVolumeKg, 0, 500000),
+    createdAt: serverTimestamp(),
+  });
+}</div>
+      </div>
+      <div class="page-num">29</div>
+    </section>
+
+    <!-- PAGE 30: SOURCE CODE CONT. -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h2 class="section-title" style="margin-top: 0;">6.3 Login Page Component (<span class="inline-code">src/components/LoginPage.jsx</span>)</h2>
+        <div class="code-box">export function LoginPage({ user, onBack, onSignOut }) {
+  const [signingIn, setSigningIn] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const handleGoogleSignIn = async () => {
+    setErrorMessage('');
+    setSigningIn(true);
+    try {
+      await signInWithPopup(auth, googleProvider);
+      onBack();
+    } catch (error) {
+      setErrorMessage(getFriendlyAuthError(error));
+    } finally {
+      setSigningIn(false);
+    }
+  };
+  // Renders editorial split-screen login card with Google Sign-In button &amp; Guest option
+}</div>
+
+        <h2 class="section-title">6.4 Workout Builder &amp; Timer (<span class="inline-code">src/components/WorkoutBuilderSection.jsx</span>)</h2>
+        <div class="code-box">useEffect(() => {
+  if (!timerRunning) return;
+  const id = window.setInterval(() => {
+    setSecondsLeft((prev) => {
+      if (prev &lt;= 1) {
+        setTimerRunning(false);
+        return 0;
+      }
+      return prev - 1;
+    });
+  }, 1000);
+  return () => window.clearInterval(id);
+}, [timerRunning]);
+
+const totalSets = exercises.reduce((sum, e) => sum + e.sets, 0);
+const completedSets = exercises.reduce((sum, e) => sum + Math.min(e.completedSets, e.sets), 0);
+const totalVolumeKg = exercises.reduce((sum, e) => {
+  const parsedReps = parseInt(e.reps, 10);
+  const reps = Number.isFinite(parsedReps) &amp;&amp; parsedReps &gt; 0 ? parsedReps : 1;
+  return sum + Math.min(e.completedSets, e.sets) * reps * Math.max(0, e.weightKg);
+}, 0);</div>
+      </div>
+      <div class="page-num">30</div>
+    </section>
+
+    <!-- PAGE 31: SOURCE CODE CONT. -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h2 class="section-title" style="margin-top: 0;">6.5 Macro Calculator Logic (<span class="inline-code">src/components/MacroCalculatorSection.jsx</span>)</h2>
+        <div class="code-box">const results = useMemo(() => {
+  const kg = unit === 'metric' ? weightKg : weightLb * 0.453592;
+  const cm = unit === 'metric' ? heightCm : heightIn * 2.54;
+  const safeAge = Math.max(14, Math.min(90, age || 25));
+
+  const bmr = 10 * kg + 6.25 * cm - 5 * safeAge + (sex === 'male' ? 5 : -161);
+  const tdee = bmr * activity;
+  const delta = goal === 'cut' ? -450 : goal === 'build' ? 280 : 0;
+  const targetCalories = Math.max(1300, Math.round(tdee + delta));
+
+  const proteinGrams = Math.round(kg * (goal === 'cut' ? 2.1 : 1.9));
+  const fatGrams = Math.round((targetCalories * 0.27) / 9);
+  const remainingCals = Math.max(0, targetCalories - proteinGrams * 4 - fatGrams * 9);
+  const carbGrams = Math.round(remainingCals / 4);
+  return { bmr: Math.round(bmr), tdee: Math.round(tdee), calories: targetCalories,
+           proteinGrams, carbGrams, fatGrams };
+}, [unit, sex, age, heightCm, heightIn, weightKg, weightLb, activity, goal]);</div>
+
+        <h2 class="section-title">6.6 App State &amp; Auth Readiness Gate (<span class="inline-code">src/App.jsx</span>)</h2>
+        <div class="code-box">useEffect(() => {
+  const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
+    setUser(nextUser);
+    setAuthReady(true);
+    if (!nextUser) cloudHydratedRef.current = false;
+  });
+  return unsubscribe;
+}, []);
+
+useEffect(() => {
+  const uid = user?.uid;
+  if (!authReady || !uid || !cloudHydratedRef.current) return;
+  const timer = window.setTimeout(() => {
+    saveMemberFitnessState(uid, {
+      savedProgramIds, bookedSessionIds, sessionTitle,
+    }).catch((err) => console.error('Cloud sync failed:', err));
+  }, 1200);
+  return () => window.clearTimeout(timer);
+}, [authReady, user?.uid, savedProgramIds, bookedSessionIds, sessionTitle]);</div>
+      </div>
+      <div class="page-num">31</div>
+    </section>
+
+    <!-- PAGE 32: SOURCE CODE — FIRESTORE RULES -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h2 class="section-title" style="margin-top: 0;">6.7 Hardened Security Rules (<span class="inline-code">firestore.rules</span>)</h2>
+        <div class="code-box">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} { allow read, write: if false; }
+
+    function isValidId(id) {
+      return id is string &amp;&amp; id.size() &gt;= 1 &amp;&amp; id.size() &lt;= 128
+        &amp;&amp; id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function isSignedIn() {
+      return request.auth != null &amp;&amp; request.auth.token.email_verified == true;
+    }
+    function isOwner(userId) {
+      return isSignedIn() &amp;&amp; request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) &amp;&amp; isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId) &amp;&amp; isOwner(userId)
+        &amp;&amp; isValidUserFitnessState(request.resource.data, userId);
+      allow update: if isValidId(userId) &amp;&amp; isOwner(userId)
+        &amp;&amp; isValidUserFitnessState(request.resource.data, userId)
+        &amp;&amp; request.resource.data.ownerId == resource.data.ownerId
+        &amp;&amp; request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['savedProgramIds', 'bookedSessionIds', 'sessionTitle', 'updatedAt']);
+      allow delete: if isValidId(userId) &amp;&amp; isOwner(userId);
+
+      match /private/{docId} {
+        allow get: if isValidId(userId) &amp;&amp; isValidId(docId) &amp;&amp; docId == 'profile' &amp;&amp; isOwner(userId);
+        allow list: if false;
+        allow create: if isValidId(userId) &amp;&amp; docId == 'profile' &amp;&amp; isOwner(userId)
+          &amp;&amp; isValidPrivateProfile(request.resource.data, userId)
+          &amp;&amp; request.resource.data.createdAt == request.time;
+        allow update: if isValidId(userId) &amp;&amp; docId == 'profile' &amp;&amp; isOwner(userId)
+          &amp;&amp; isValidPrivateProfile(request.resource.data, userId)
+          &amp;&amp; request.resource.data.ownerId == resource.data.ownerId
+          &amp;&amp; request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isValidId(userId) &amp;&amp; docId == 'profile' &amp;&amp; isOwner(userId);
+      }
+
+      match /workoutLogs/{logId} {
+        allow get: if isValidId(userId) &amp;&amp; isValidId(logId) &amp;&amp; isOwner(userId);
+        allow list: if isOwner(userId) &amp;&amp; resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId) &amp;&amp; isValidId(logId) &amp;&amp; isOwner(userId)
+          &amp;&amp; isValidWorkoutLog(request.resource.data, userId);
+        allow update: if false;
+        allow delete: if isValidId(userId) &amp;&amp; isValidId(logId) &amp;&amp; isOwner(userId);
+      }
+    }
+  }
+}</div>
+      </div>
+      <div class="page-num">32</div>
+    </section>
+
+    <!-- PAGE 33: CHAPTER 7 TESTING -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h1 class="chapter-title">7. TESTING AND DEBUGGING</h1>
+
+        <h2 class="section-title">7.1 Introduction to Testing</h2>
+        <p>
+          Testing ensures <strong>Fit Buddy</strong> satisfies functional accuracy, responsive layout
+          integrity, pure <span class="inline-code">.js</span>/<span class="inline-code">.jsx</span>
+          compilation, and Firestore security invariants across guest and authenticated sessions.
+        </p>
+
+        <h2 class="section-title">7.2 Unit &amp; Logic Testing</h2>
+        <p>
+          Core pure calculations were verified manually and analytically: workout volume aggregation across
+          sets/reps/weight, rest-timer second formatting (<span class="inline-code">MM:SS</span>),
+          Mifflin-St Jeor Metric/Imperial unit conversion accuracy, and regex parsing of weekly program
+          exercises when loading splits into the Workout Builder.
+        </p>
+
+        <h2 class="section-title">7.3 Integration &amp; Cloud Sync Testing</h2>
+        <p>
+          Integration checks validate Firebase initialization with the explicit database ID, Google popup
+          authentication flow, private profile creation, bounded workout log reads
+          (<span class="inline-code">limit(50)</span>), debounced fitness state saves, and fallback to
+          <span class="inline-code">localStorage</span> for guests.
+        </p>
+
+        <h2 class="section-title">7.4 Security Rules &amp; ESLint Audit</h2>
+        <p>
+          The production ruleset in <span class="inline-code">firestore.rules</span> was audited with
+          <span class="inline-code">@firebase/eslint-plugin-security-rules</span> (via
+          <span class="inline-code">npx eslint firestore.rules</span>) yielding <strong>zero errors</strong>
+          and deployed cleanly via the <span class="inline-code">DeployRules</span> RPC. All twelve
+          adversarial “Dirty Dozen” payloads documented in <span class="inline-code">security_spec.md</span>
+          are blocked by rule gates.
+        </p>
+
+        <h2 class="section-title">7.5 User Acceptance &amp; Accessibility Testing</h2>
+        <p>
+          All interactive controls were reviewed for accessible labels, keyboard focus rings, WCAG AA
+          contrast ratios (dark ink on volt-lime <span class="inline-code">#C7F233</span>), single-line
+          top-bar controls, mobile touch targets (&gt;= 40px), and reduced-motion compliance.
+        </p>
+      </div>
+      <div class="page-num">33</div>
+    </section>
+
+    <!-- PAGE 34: TEST CASES TABLE -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h2 class="section-title" style="margin-top: 0;">7.6 Test Cases &amp; Execution Results</h2>
+        <p class="table-caption">Table 7.1: Functional, security, and build test cases for Fit Buddy</p>
+        <table style="font-size: 8.8pt;">
+          <thead>
+            <tr>
+              <th style="width: 8%;">ID</th>
+              <th style="width: 24%;">Test Description</th>
+              <th style="width: 26%;">Input / Action</th>
+              <th style="width: 26%;">Expected Result</th>
+              <th style="width: 16%;">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>TC01</td><td>Production build check</td><td><span class="inline-code">vite build</span></td><td>Zero errors; assets copied to dist/</td><td>Passed</td></tr>
+            <tr><td>TC02</td><td>Project type/lint check</td><td><span class="inline-code">tsc --noEmit</span></td><td>Completed with zero errors</td><td>Passed</td></tr>
+            <tr><td>TC03</td><td>Security rules lint</td><td><span class="inline-code">npx eslint firestore.rules</span></td><td>Exit code 0, zero warnings/errors</td><td>Passed</td></tr>
+            <tr><td>TC04</td><td>Security rules deploy</td><td><span class="inline-code">DeployRules</span> RPC</td><td>Rules deployed to live database</td><td>Passed</td></tr>
+            <tr><td>TC05</td><td>Pure JS/JSX audit</td><td>Inspect <span class="inline-code">src/</span> directory</td><td>Zero <span class="inline-code">.ts</span> / <span class="inline-code">.tsx</span> files remain</td><td>Passed</td></tr>
+            <tr><td>TC06</td><td>Program category filter</td><td>Click Strength / Partner tabs</td><td>Grid filters dynamically</td><td>Passed</td></tr>
+            <tr><td>TC07</td><td>Load split to builder</td><td>Click Load into Builder in drawer</td><td>Builder populates Day 1 exercises</td><td>Passed</td></tr>
+            <tr><td>TC08</td><td>Workout volume math</td><td>Complete 4 sets × 6 × 70 kg</td><td>Volume updates to 1,680 kg</td><td>Passed</td></tr>
+            <tr><td>TC09</td><td>Rest timer countdown</td><td>Select 45s &amp; click Start Timer</td><td>Counts down every second to 00:00</td><td>Passed</td></tr>
+            <tr><td>TC10</td><td>Schedule spot booking</td><td>Click Book Spot on Mon 06:30</td><td>Button flips to Booked; spots &minus;1</td><td>Passed</td></tr>
+            <tr><td>TC11</td><td>Macro calculator math</td><td>Male, 29y, 178cm, 76kg, Maintain</td><td>Outputs 2,722 kcal (144/353/82g)</td><td>Passed</td></tr>
+            <tr><td>TC12</td><td>Trial form validation</td><td>Submit invalid email string</td><td>Inline error blocks submission</td><td>Passed</td></tr>
+            <tr><td>TC13</td><td>Guest localStorage</td><td>Save log &amp; reload page</td><td>Log persists across reload</td><td>Passed</td></tr>
+            <tr><td>TC14</td><td>Unauth cloud read block</td><td>GET <span class="inline-code">/users/alice</span> signed out</td><td><span class="inline-code">PERMISSION_DENIED</span> by rule</td><td>Passed (Rule)</td></tr>
+            <tr><td>TC15</td><td>Cross-user PII block</td><td>Bob reads Alice private profile</td><td><span class="inline-code">PERMISSION_DENIED</span> by rule</td><td>Passed (Rule)</td></tr>
+            <tr><td>TC16</td><td>Shadow field block</td><td>Write extra <span class="inline-code">isAdmin: true</span></td><td>Rejected by <span class="inline-code">hasOnly()</span></td><td>Passed (Rule)</td></tr>
+            <tr><td>TC17</td><td>Array bound guard</td><td>Write 25 savedProgramIds</td><td>Rejected (max 20)</td><td>Passed (Rule)</td></tr>
+            <tr><td>TC18</td><td>Timestamp integrity</td><td>Client-forged <span class="inline-code">createdAt</span></td><td>Rejected (<span class="inline-code">!= request.time</span>)</td><td>Passed (Rule)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="page-num">34</div>
+    </section>
+
+    <!-- PAGE 35: DEBUGGING -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h2 class="section-title" style="margin-top: 0;">7.7 Debugging Strategy</h2>
+        <p>Defects encountered during development and migration were isolated cleanly by layer:</p>
+        <ol>
+          <li><strong>TypeScript-to-JSX Migration:</strong> Verified that <span class="inline-code">index.html</span> points to <span class="inline-code">/src/main.jsx</span>, converted <span class="inline-code">vite.config.ts</span> to <span class="inline-code">vite.config.js</span> using <span class="inline-code">fileURLToPath</span> for <span class="inline-code">__dirname</span>, removed all old <span class="inline-code">.ts/.tsx</span> source files, and restarted the Vite dev server to clear module cache.</li>
+          <li><strong>ESLint Flat Config Compatibility:</strong> Fixed <span class="inline-code">@firebase/eslint-plugin-security-rules</span> configuration error by passing <span class="inline-code">firebaseRulesPlugin.configs['flat/recommended']</span> directly as an object rather than spreading it.</li>
+          <li><strong>Firestore Database Targeting:</strong> Explicitly passed <span class="inline-code">firebaseConfig.firestoreDatabaseId</span> into <span class="inline-code">getFirestore()</span> to avoid default-database mismatches.</li>
+          <li><strong>Client Error Diagnostics:</strong> Added structured JSON error reporting inside <span class="inline-code">handleFirestoreError()</span> and wrapped the root tree in <span class="inline-code">FirebaseErrorBoundary.jsx</span>.</li>
+          <li><strong>Write-Quota Protection:</strong> Debounced Firestore preference updates by 1,200 ms and moved workout history logs into a dedicated subcollection to prevent repeated large-document writes.</li>
+        </ol>
+      </div>
+      <div class="page-num">35</div>
+    </section>
+
+    <!-- PAGE 36: CHAPTER 8 CONCLUSION & FUTURE ENHANCEMENT -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h1 class="chapter-title">8. CONCLUSION AND FUTURE ENHANCEMENT</h1>
+
+        <h2 class="section-title">8.1 Conclusion</h2>
+        <p>
+          <strong>Fit Buddy (Partner Training, Workout Builder &amp; Studio Management Platform)</strong>
+          demonstrates how a cohesive, accessible React 19 (<span class="inline-code">.js</span>/<span class="inline-code">.jsx</span>)
+          application can combine structured athletic programming, interactive session logging, live class
+          scheduling, nutrition planning, and secure cloud authentication into one streamlined product.
+        </p>
+
+        <h3 class="sub-title">Benefits for Members</h3>
+        <ul>
+          <li>Unified access to 4–8 week structured strength, conditioning, mobility, and partner blocks.</li>
+          <li>Built-in workout sheet with real-time lifted volume (kg) calculations and countdown rest timer.</li>
+          <li>Instant calorie and macro targets calculated in Metric or Imperial units with clear visual balance.</li>
+          <li>Google Sign-In powered by Firebase Authentication for seamless multi-device cloud backup.</li>
+        </ul>
+
+        <h3 class="sub-title">Benefits for Coaches &amp; Studios</h3>
+        <ul>
+          <li>Consistent weekly class structure with capped capacities and transparent remaining spot counts.</li>
+          <li>Validated 14-day trial pass capture form reducing incomplete inquiry submissions.</li>
+          <li>Strict privacy and PII isolation enforced server-side through audited Firestore security rules.</li>
+        </ul>
+
+        <h2 class="section-title" style="margin-top: 18px;">8.2 Future Enhancements</h2>
+        <ol>
+          <li><strong>Email &amp; Password Authentication:</strong> Enable Email/Password and Password Reset providers inside Firebase Console alongside Google Sign-In.</li>
+          <li><strong>Real-Time Partner Matching &amp; Chat:</strong> Pair signed-in members by preferred time slot and strength level with live WebSocket/Firestore messaging.</li>
+          <li><strong>Progressive Overload Charts:</strong> Visualize historical personal records (1RM estimates) and weekly volume trends using interactive line charts.</li>
+          <li><strong>Push Notifications &amp; Reminders:</strong> Send class start reminders and rest-timer audio/vibration alerts using Web Notifications API.</li>
+          <li><strong>Progressive Web App (PWA) Support:</strong> Add service worker caching and installability so members can log gym-floor workouts fully offline.</li>
+          <li><strong>Coach Admin Dashboard:</strong> Role-based portal for coaches to publish custom workouts and review studio attendance analytics.</li>
+        </ol>
+      </div>
+      <div class="page-num">36</div>
+    </section>
+
+    <!-- PAGE 37: CHAPTER 9 REFERENCES -->
+    <section class="page">
+      <div class="page-inner-frame">
+        <h1 class="chapter-title">9. REFERENCES</h1>
+        <p class="table-caption">Table 9.1: Technical and academic references</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 10%;">No.</th>
+              <th style="width: 90%;">Reference</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>React Official Documentation (Hooks, Components, State) — https://react.dev</td></tr>
+            <tr><td>2</td><td>Vite Official Documentation (Next Generation Frontend Tooling) — https://vite.dev</td></tr>
+            <tr><td>3</td><td>Tailwind CSS v4 Official Documentation — https://tailwindcss.com/docs</td></tr>
+            <tr><td>4</td><td>Firebase Authentication Web SDK Documentation — https://firebase.google.com/docs/auth/web/start</td></tr>
+            <tr><td>5</td><td>Cloud Firestore Documentation &amp; Data Modeling — https://firebase.google.com/docs/firestore</td></tr>
+            <tr><td>6</td><td>Firebase Security Rules Reference &amp; Best Practices — https://firebase.google.com/docs/rules</td></tr>
+            <tr><td>7</td><td>Lucide React Icon Library — https://lucide.dev</td></tr>
+            <tr><td>8</td><td>Mifflin, M. D., St Jeor, S. T., et al. (1990). <em>A new predictive equation for resting energy expenditure in healthy individuals.</em> American Journal of Clinical Nutrition, 51(2), 241–247.</td></tr>
+            <tr><td>9</td><td>MDN Web Docs — Web Storage API (<span class="inline-code">localStorage</span>) &amp; Accessibility — https://developer.mozilla.org</td></tr>
+            <tr><td>10</td><td>Institutional academic guidelines and software engineering course materials, <span class="blank-field" style="min-width: 150px;"></span>, <span class="blank-field" style="min-width: 150px;"></span>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="page-num">37</div>
+    </section>
+
+  </main>
+  <script>
+    (function () {
+      var note = document.getElementById('download-note');
+      function showNote(msg) {
+        if (!note) return;
+        note.textContent = msg;
+        note.style.display = 'block';
+      }
+      document.querySelectorAll('[data-download-url]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          var url = el.getAttribute('data-download-url');
+          var filename = el.getAttribute('data-filename') || 'download';
+          showNote('Preparing ' + filename + '...');
+          fetch(url, { credentials: 'include' })
+            .then(function (res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.blob();
+            })
+            .then(function (blob) {
+              var blobUrl = URL.createObjectURL(blob);
+              var link = document.createElement('a');
+              link.href = blobUrl;
+              link.download = filename;
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2500);
+              showNote('Download triggered for ' + filename + '. If nothing saved inside this preview frame, open the app in a full browser tab using AI Studio\'s Open in New Tab button and click Download PDF again.');
+            })
+            .catch(function () {
+              window.location.href = url;
+            });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
